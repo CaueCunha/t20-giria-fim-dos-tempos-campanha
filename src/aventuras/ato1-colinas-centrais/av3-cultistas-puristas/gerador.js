@@ -904,6 +904,16 @@
 			}
 		];
 
+		// Miniatura (thumb) da cena: no v14 a imagem fica no nível (Level) e o Foundry não gera a miniatura sozinho.
+		const gerarThumb = async (cena) => {
+			try {
+				const nivel = cena.levels?.contents?.[0];
+				const t = await cena.createThumbnail(nivel ? { level: nivel } : {});
+				if (t?.thumb) await cena.update({ thumb: t.thumb });
+			} catch (e) {
+				console.warn(`${cena.name}: miniatura não gerada`, e);
+			}
+		};
 		const ids = new Set(CENAS.map((c) => c.id));
 		const existentes = game.scenes.filter((s) => ids.has(s.getFlag("world", "fdtCena")));
 		let recriar = false;
@@ -922,6 +932,8 @@
 		const pulei = [];
 		for (const c of CENAS) {
 			if (ja.has(c.id)) {
+				const velha = existentes.find((s) => s.getFlag("world", "fdtCena") === c.id);
+				if (velha && !velha.thumb) await gerarThumb(velha);
 				pulei.push(c.nome);
 				continue;
 			}
@@ -975,6 +987,7 @@
 					console.warn("Av3 · cenas: regiões dos alçapões não criadas", e);
 				}
 			}
+			await gerarThumb(cena);
 			criadas.push(cena);
 		}
 		const lista = criadas.map((s) => `<li>@UUID[${s.uuid}]{${s.name}}</li>`).join("");
