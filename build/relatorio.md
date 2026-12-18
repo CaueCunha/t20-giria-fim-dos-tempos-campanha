@@ -7,7 +7,7 @@
 - Itens: 43 documento(s)
 - Diários: 9 documento(s)
 - Tabelas: 15 documento(s)
-- Macros: 52 documento(s)
+- Macros: 53 documento(s)
 
 ### Ligações com o sistema (122)
 
@@ -399,7 +399,7 @@
 - `a1-av1-itens` (Av1 · Itens): 3 documento(s)
 - `a1-av1-diarios` (Av1 · Diários): 1 documento(s)
 - `a1-av1-tabelas` (Av1 · Tabelas): 2 documento(s)
-- `a1-av1-macros` (Av1 · Macros): 5 documento(s)
+- `a1-av1-macros` (Av1 · Macros): 6 documento(s)
 - `a1-av2-ameacas` (Av2 · Ameaças e NPCs): 15 documento(s)
 - `a1-av2-poderes` (Av2 · Poderes): 7 documento(s)
 - `a1-av2-itens` (Av2 · Itens): 4 documento(s)
