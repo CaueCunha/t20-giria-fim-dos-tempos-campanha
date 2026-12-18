@@ -12,7 +12,7 @@
  *      - Tabelas: Elemento do Metal Arco-Íris e Nomes dos Orcs Canibais.
  *      - Diário com guia, o Forte, as fases da aventura, o metal arco-íris e o desfecho.
  *      - Macros: No Rastro (testes estendidos), Orcs Canibais, Conversar com Tanna-Toh,
- *        Ritual do Banquete e Metal Arco-Íris.
+ *        Ritual do Banquete, Metal Arco-Íris e Loja da Belinda (módulo T20 Hayd Loja).
  *   3. Os Encontros nas Colinas Centrais ficam no gerador a1-encontros-colinas.
  *   4. Rodar de novo apaga (depois de confirmar) o que foi criado antes e recria tudo.
  *      Só são apagados documentos com a marca flags.world.fdt = "av1".
@@ -257,7 +257,8 @@
 		humano: `${T20I}/racas/humano.webp`,
 		elfo: `${T20I}/racas/elfo.webp`,
 		hynne: `${T20I}/racas/hynne.webp`,
-		forte: "icons/svg/castle.svg"
+		forte: "icons/svg/castle.svg",
+		loja: `${T20I}/itens/gerais/kit-oficio-armeiro.webp`
 	};
 
 	/* ------------------------------------------------------------------ */
@@ -710,6 +711,229 @@
 		ChatMessage.create({ rolls, content: `<h3>Metal Arco-Íris</h3><p>${alvo.name} sofre <b>+1 de ${NOME[tipo]}</b>${vulneravel.length ? " (vulnerável)" : ""}${res.lefeu ? ", apesar da imunidade lefeu a elementos" : ""}.</p>` });
 	}
 
+	/* Loja da Belinda (Metais do Baixote) para o módulo T20 Hayd Loja v2.0+ (ator Mercador, estilo Vendedor).
+	 * Fora do gerador, a mesma macro avulsa: campanha/foundry/loja-belinda.js. */
+	async function macroLoja() {
+		const LOJA = "t20-hayd-loja";
+		const TIPO = `${LOJA}.mercador`;
+		const NOME = "Belinda Arting · Metais do Baixote";
+		const TAG = "fdtLojaBelinda";
+
+		if (!game.user.isGM) return ui.notifications.warn("Só o Mestre pode montar a loja.");
+		const mod = game.modules.get(LOJA);
+		if (!mod?.active) return ui.notifications.warn("Ative o módulo T20 Hayd Loja (v2.0 ou mais nova) antes de rodar esta macro.");
+		if (!CONFIG.Actor.dataModels?.[TIPO]) return ui.notifications.warn("Esta versão do T20 Hayd Loja não tem o ator Mercador. Atualize o módulo para a v2.0 ou mais nova.");
+
+		const PACKS = ["tormenta20.equipamentos", "tormenta20.pocoes"];
+		const norm = (s) => String(s ?? "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
+
+		// Índice dos compêndios por nome (o primeiro de cada nome vale).
+		const indice = new Map();
+		for (const id of PACKS) {
+			const pack = game.packs.get(id);
+			if (!pack) continue;
+			for (const e of await pack.getIndex({ fields: ["type"] })) {
+				if (e.type === "Item" || !e.type) continue; // pastas antigas
+				const k = norm(e.name);
+				if (!indice.has(k)) indice.set(k, { pack, id: e._id });
+			}
+		}
+		const faltando = [];
+		async function doCompendio(nome) {
+			const ref = indice.get(norm(nome));
+			if (!ref) { faltando.push(nome); return null; }
+			const doc = await ref.pack.getDocument(ref.id);
+			const data = doc.toObject();
+			delete data._id;
+			foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
+			foundry.utils.setProperty(data, `flags.${LOJA}.sourceUuid`, doc.uuid);
+			return data;
+		}
+
+		/* ─────────────── Estoque ───────────────
+		 * [nome no compêndio, quantidade inicial, reposição]
+		 * reposição: número ou rolagem para a qual a peça volta em "Repor
+		 * estoque"; "inf" = sem limite. */
+		const ESTOQUE = {
+			"Armas da forja": [
+				["Adaga", 6, "1d4+2"], ["Espada curta", 3, "1d4"], ["Espada longa", 3, "1d4"],
+				["Espada bastarda", 1, "1"], ["Montante", 1, "1"], ["Machadinha", 4, "1d4+1"],
+				["Machado de batalha", 2, "1d3"], ["Machado de guerra", 2, "1d2"], ["Machado anão", 1, "1"],
+				["Martelo de guerra", 2, "1d3"], ["Maça", 3, "1d4"], ["Mangual", 2, "1d2"],
+				["Lança", 6, "1d6"], ["Azagaia", 10, "2d6"], ["Picareta", 4, "1d4"],
+				["Arco curto", 2, "1d2"], ["Arco longo", 1, "1"], ["Besta leve", 2, "1d2"],
+				["Flechas", 1, "inf"], ["Virotes", 1, "inf"],
+			],
+			"Armaduras e escudos": [
+				["Armadura acolchoada", 2, "2"], ["Armadura de couro", 3, "1d3"], ["Couro batido", 2, "1d2"],
+				["Gibão de peles", 2, "1d2"], ["Brunea", 2, "1d2"], ["Cota de malha", 1, "1"],
+				["Loriga segmentada", 1, "1"], ["Escudo leve", 3, "1d3"], ["Escudo pesado", 2, "1d2"],
+			],
+			"Equipamento de aventura": [
+				["Corda (10m)", 1, "inf"], ["Tocha", 1, "inf"], ["Óleo", 1, "inf"], ["Lampião", 3, "1d3"],
+				["Saco de Dormir", 1, "inf"], ["Barraca", 2, "1d2"], ["Mochila", 1, "inf"], ["Odre", 1, "inf"],
+				["Alforge", 2, "1d2"], ["Arpéu", 2, "1d2"], ["Pé de cabra", 2, "1d2"], ["Vara de madeira (3m)", 1, "inf"],
+				["Espelho", 1, "1"], ["Algemas", 2, "1d2"], ["Equipamento de Viagem", 2, "1d3"],
+				["Instrumentos de Ofício", 2, "1d2"], ["Maleta de Medicamentos", 2, "1d2"],
+				["Ferramenta agrícola", 3, "1d4"], ["Símbolo Sagrado", 3, "1d3"],
+			],
+			"Vestuário": [
+				["Traje de viajante", 1, "inf"], ["Andrajos de Aldeão", 1, "inf"], ["Capa Pesada", 3, "1d3"],
+				["Casaco Longo", 2, "1d2"], ["Botas Reforçadas", 2, "1d2"], ["Luva de Pelica", 2, "1d2"],
+				["Manopla", 2, "1d2"], ["Tabardo", 2, "1d2"], ["Bandoleira de Poções", 1, "1"],
+				["Mochila de Aventureiro", 1, "1"],
+			],
+			"Comida e bebida": [
+				["Ração de viagem", 1, "inf"], ["Refeição comum", 1, "inf"], ["Bebida comum", 1, "inf"],
+				["Prato do Aventureiro", 1, "inf"], ["Macarrão de Mineiro", 1, "inf"], ["Batata Ambiciosa", 1, "inf"],
+			],
+			"Poções e alquímicos de Tibar": [
+				["Poção de Curar Ferimentos (2d8+2 PV)", 4, "1d4+2"], ["Poção de Proteção Divina", 2, "1d2"],
+				["Poção de Escudo da Fé (cena)", 2, "1d2"], ["Poção de Físico Divino", 1, "1"],
+				["Poção de Mente Divina", 1, "1"], ["Água benta", 4, "1d4"], ["Bálsamo restaurador", 4, "1d4"],
+			],
+		};
+
+		/* Itens superiores: [base, melhoria, +T$]. 1 melhoria = +T$ 300 (Livro Básico, p. 164). */
+		const SUPERIORES = [
+			["Espada longa", "Certeira", "+1 nos testes de ataque."],
+			["Machado de guerra", "Cruel", "+1 nas rolagens de dano."],
+			["Martelo de guerra", "Maciça", "+1 no multiplicador de crítico."],
+			["Adaga", "Precisa", "+1 na margem de ameaça."],
+			["Cota de malha", "Reforçada", "+1 na Defesa e +1 na penalidade de armadura."],
+			["Escudo pesado", "Ajustada", "Penalidade de armadura diminui em 1."],
+		];
+		// A descrição curta acima é só lembrete; a regra completa vem da melhoria nativa quando existe.
+		const melhoriaNativa = (nome, tipoItem) => (Array.isArray(CONFIG.upgradeEffects) ? CONFIG.upgradeEffects : []).find((u) => u.type === "improvement"
+			&& norm(u.name) === norm(nome) && [...(u.itemType ?? [])].includes(tipoItem));
+		const tipoNativo = (d) => d.type === "arma" ? "weapon" : d.system?.tipo === "escudo" ? "shield" : "armor";
+
+		/* Serviços (Livro Básico, p. 163): itens sem peso, preço próprio, sem limite. */
+		const IMG = "systems/tormenta20/icons/itens/gerais";
+		const SERVICOS = [
+			["Estadia comum (1 noite)", 0.5, `${IMG}/refeicao-comum.webp`,
+				"Um espaço no salão comunal da Metais, com pão, sopa e água. <b>Recupera 1 PV e 1 PM por nível.</b>"],
+			["Estadia confortável (1 noite)", 4, `${IMG}/saco-de-dormir.webp`,
+				"Um quarto pequeno e privativo nos fundos do armazém, cama com colchão de palha e um baú. A refeição é cozido de galinha com legumes e cerveja. <b>Recupera 2 PV e 2 PM por nível.</b>"],
+			["Estábulo (1 dia)", 0.1, `${IMG}/cavalo.webp`,
+				"Lugar para um animal dentro da paliçada, com alimentação."],
+			["Curandeiro (cuidados prolongados)", 5, `${IMG}/maleta-de-medicamentos.webp`,
+				"Belinda cuida do paciente (cuidados prolongados ou tratamento de doença ou veneno, Livro Básico p. 117)."],
+			["Magia de 1º círculo (Belinda)", 10, "systems/tormenta20/icons/magias/bencao.webp",
+				"Belinda lança uma magia divina de 1º círculo que conheça (Bênção, Curar Ferimentos, Orientação...). Só no Forte e sem risco para ela."],
+			["Magia de 2º círculo (Belinda)", 90, "systems/tormenta20/icons/magias/fisico-divino.webp",
+				"Belinda lança uma magia divina de 2º círculo que conheça (Físico Divino, Mente Divina...). Só no Forte e sem risco para ela."],
+		];
+
+		/* ─────────────── Ator ─────────────── */
+		let ator = game.actors.find((a) => a.type === TIPO && a.getFlag("world", TAG));
+		const novo = !ator;
+		if (novo) {
+			// Usa a arte da Belinda se já houver um ator dela no mundo.
+			const outra = game.actors.find((a) => a.type !== TIPO && /belinda/i.test(a.name));
+			const img = outra?.img && !outra.img.includes("mystery-man") ? outra.img : "systems/tormenta20/icons/itens/gerais/kit-oficio-armeiro.webp";
+			const tokenImg = outra?.prototypeToken?.texture?.src ?? img;
+			ator = await Actor.create({
+				name: NOME,
+				type: TIPO,
+				img,
+				prototypeToken: { name: "Belinda Arting", texture: { src: tokenImg }, actorLink: true, displayName: 30 },
+				ownership: { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED },
+				system: {
+					dinheiro: { to: 600, tp: 0, tc: 0, tl: 0 },
+					descricao: `<p><b>Metais do Baixote Forja &amp; Armazém</b>, filial da forja de Blixto Arting, dentro da paliçada do Forte Cabeça-de-Martelo.</p>
+	<p>Armazém, forja e taverna ao mesmo tempo: comida, roupas, utensílios, quartos e refeições. O sonho de Belinda é viver só da forja; por enquanto ela faz de tudo, quase sozinha. <i>Belinda fornece quartos, comida, equipamento... mas nada é de graça!</i></p>
+	<p><b>Para o Mestre.</b> As armas de metal arco-íris não estão à venda: no livro elas vão para Valkaria (e o Bartram some com elas). Encomendas de outras armas e armaduras comuns de até T$ 1.000 podem ser feitas: Belinda tem Ofício +15 e entrega em alguns dias.</p>`,
+				},
+				flags: {
+					world: { [TAG]: true },
+					[LOJA]: {
+						mercador: {
+							ativo: true,
+							comunidade: "aldeia",
+							estilo: "vendedor",
+							sempreAMostra: false,
+							catalogo: { ativo: false, precoMax: 1000, excluirRaros: true, magias: false },
+							caixaIlimitado: false,
+							precoCompra: 100,
+							precoVenda: 50,
+							aceitaVenda: true,
+							superiores: false,
+							nd: "4",          // Belinda é parceira veterana; Vontade 16 na barganha
+							bonusBarganha: 2, // "nada é de graça"
+							caixaReposicao: "1d6*100+300",
+						},
+					},
+				},
+			});
+		}
+
+		const jaTem = new Set(ator.items.map((i) => norm(i.name)));
+		const criar = [];
+
+		for (const [secao, lista] of Object.entries(ESTOQUE)) {
+			for (const [nome, qtd, repor] of lista) {
+				if (jaTem.has(norm(nome))) continue;
+				const data = await doCompendio(nome);
+				if (!data) continue;
+				data.system.qtd = qtd;
+				if (repor === "inf") foundry.utils.setProperty(data, `flags.${LOJA}.ilimitado`, true);
+				else foundry.utils.setProperty(data, `flags.${LOJA}.reposicao`, repor);
+				foundry.utils.setProperty(data, `flags.world.${TAG}`, secao);
+				if ("equipado" in (data.system ?? {}) && typeof data.system.equipado !== "object") data.system.equipado = false;
+				criar.push(data);
+			}
+		}
+
+		for (const [base, melhoria, resumo] of SUPERIORES) {
+			const nome = `${base} superior (${melhoria})`;
+			if (jaTem.has(norm(nome))) continue;
+			const data = await doCompendio(base);
+			if (!data) continue;
+			data.name = nome;
+			data.system.qtd = 1;
+			data.system.preco = Number(data.system.preco || 0) + 300;
+			const nativa = melhoriaNativa(melhoria, tipoNativo(data));
+			if (nativa && data.system.upgrades) {
+				data.system.upgrades.improvement = [...new Set([...(data.system.upgrades.improvement ?? []), nativa.uuid])];
+			}
+			const bloco = `<section class="t20-loja-aprimoramentos"><h3>Melhorias e Encantos</h3><ul><li><strong>${melhoria}</strong> <em>(Melhoria)</em></li></ul></section>`;
+			data.system.description.value = `${bloco}<p><i>Forjado por Belinda Arting com o minério das Colinas Centrais. Ótima qualidade.</i></p>${data.system.description.value ?? ""}`;
+			foundry.utils.setProperty(data, `flags.${LOJA}.aprimoramentos`, {
+				nMelhorias: 1, nEncantos: 0,
+				entradas: [{ nome: melhoria, tipo: "melhoria", beneficio: nativa ? "" : resumo, especial: false }],
+			});
+			foundry.utils.setProperty(data, `flags.world.${TAG}`, "Superiores");
+			if ("equipado" in data.system && typeof data.system.equipado !== "object") data.system.equipado = false;
+			criar.push(data);
+		}
+
+		for (const [nome, preco, img, texto] of SERVICOS) {
+			if (jaTem.has(norm(nome))) continue;
+			criar.push({
+				name: nome,
+				type: "tesouro",
+				img,
+				system: {
+					description: { value: `<p>${texto}</p><p><i>Serviço da Metais do Baixote (Livro Básico, p. 163). Depois de usado, pode apagar o item da ficha.</i></p>` },
+					qtd: 1, preco, peso: 0, espacos: 0,
+				},
+				flags: { world: { [TAG]: "Serviços" }, [LOJA]: { ilimitado: true } },
+			});
+		}
+
+		if (criar.length) await ator.createEmbeddedDocuments("Item", criar);
+
+		const linhas = [
+			novo ? `<p>Loja criada: <b>${NOME}</b> (${criar.length} itens na prateleira).</p>`
+				: `<p>A loja já existia: ${criar.length ? `acrescentei ${criar.length} itens que faltavam` : "nada faltava"}.</p>`,
+			`<p>Coloque o token da Belinda na cena do Forte: os jogadores negociam com dois cliques nele. "Repor estoque" na ficha volta as quantidades.</p>`,
+		];
+		if (faltando.length) linhas.push(`<p><b>Não achei nos compêndios:</b> ${faltando.join(", ")}.</p>`);
+		ChatMessage.create({ content: linhas.join(""), whisper: game.users.filter((u) => u.isGM).map((u) => u.id) });
+		ator.sheet?.render(true);
+	}
+
 	const macro = (name, img, fn) => ({
 		name,
 		type: "script",
@@ -723,7 +947,8 @@
 		macro("Av1 · Orcs Canibais", ICO.orc, macroOrcs),
 		macro("Av1 · Conversar com Tanna-Toh", ICO.tanna, macroTanna),
 		macro("Av1 · Ritual do Banquete", ICO.caldeirao, macroRitual),
-		macro("Av1 · Metal Arco-Íris", ICO.arcoiris, macroMetal)
+		macro("Av1 · Metal Arco-Íris", ICO.arcoiris, macroMetal),
+		macro("Av1 · Loja da Belinda (T20 Hayd Loja)", ICO.loja, macroLoja)
 	]);
 	const linkMacro = (trecho) => {
 		const m = macros.find((x) => x.name.includes(trecho));
@@ -763,7 +988,8 @@
 				${lista([
 					`${linkMacro("Rastro")}: os testes estendidos do rastro de Bartram (CD 12) e dos criminosos (CD 15), com a ajuda, as perícias de uso único e a colina calcinada.`,
 					`${linkMacro("Orcs")}: dá os nomes de deuses aos tokens, espreita, rendição e Furtividade para chegar ao ritual.`,
-					`${linkMacro("Tanna-Toh")}, ${linkMacro("Ritual")} e ${linkMacro("Metal")}.`
+					`${linkMacro("Tanna-Toh")}, ${linkMacro("Ritual")} e ${linkMacro("Metal")}.`,
+					`${linkMacro("Loja")}: cria a Metais do Baixote como loja do módulo <b>T20 Hayd Loja</b> (v2.0+): armas e armaduras da forja, 6 itens superiores, equipamento, comida, poções de Tibar e os serviços da estalagem, com preços do Livro Básico. Sem metal arco-íris.`
 				])}
 				<h3>Contingência: jogadores apáticos</h3>
 				<p>Se o grupo só rola dados sem interagir, role uma vez nos Encontros nas Colinas Centrais. No fim da sessão, pergunte se um estilo mais focado em combate ou mais conduzido pelo Mestre agradaria mais.</p>`, 100),
@@ -771,7 +997,8 @@
 				<p>Os personagens chegaram há no máximo um dia e estão hospedados na estalagem improvisada da Metais do Baixote. Ninguém conhece a região, ninguém tem assuntos pessoais aqui, ninguém tem pressa. Eles não se conhecem, a menos que tenham um histórico em comum.</p>
 				<h3>A galera do Forte</h3>
 				${lista(FORTE.map(([role, name]) => `${L(atores[role])}`))}
-				<p>No desjejum estão o Sargento Morgan, Isabrine, Doran, Tarik, Moira e o velho inventor Arthemus Vesper. Descreva o quadro de avisos, mas ainda sem ler as missões. Belinda e Bartram não aparecem: ela já estaria trabalhando há uma hora.</p>`, 200),
+				<p>No desjejum estão o Sargento Morgan, Isabrine, Doran, Tarik, Moira e o velho inventor Arthemus Vesper. Descreva o quadro de avisos, mas ainda sem ler as missões. Belinda e Bartram não aparecem: ela já estaria trabalhando há uma hora.</p>
+				<p>A loja da Belinda (armazém, forja e estalagem) sai da macro ${linkMacro("Loja")}, para o módulo T20 Hayd Loja.</p>`, 200),
 			pagina("Fases 1 e 2 · Investigação e Rastro", `
 				<blockquote><p>"Eu sabia que não devia ter confiado naquele traste! [...] Todos os meses de trabalho, todo o esforço de garimpar o metal... Tudo roubado por um palerma que não consegue nem forjar uma ferradura!"</p></blockquote>
 				<p>A forja não foi arrombada (ninguém tranca portas no Forte). As sentinelas eram Nadine e Fermond; ninguém viu nada, porque as sentinelas olham para fora da paliçada.</p>

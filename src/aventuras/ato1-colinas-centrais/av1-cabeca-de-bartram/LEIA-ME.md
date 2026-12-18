@@ -50,8 +50,16 @@ Arquivo: `av1-cabeca-de-bartram.js` (Foundry v14, Tormenta20 1.6.x). No módulo,
   - derrubar o caldeirão (Força CD 15; falha por 5 ou mais dá 1d4 de ácido);
   - salvar Bartram.
 - **Av1 · Metal Arco-Íris:** aplica o +1 de um elemento a que o alvo seja vulnerável, ou rola um que ele não resista, ou o +6 contra corrompidos das Colinas.
+- **Av1 · Loja da Belinda (T20 Hayd Loja):** cria a Metais do Baixote Forja & Armazém como comércio do módulo **T20 Hayd Loja** (v2.0+), no estilo Vendedor: os jogadores negociam com dois cliques no token, com barganha (ND 4, +2). A prateleira tem 83 itens com preços do Livro Básico, com quantidade e reposição:
+  - armas e armaduras comuns da forja, flechas e virotes;
+  - 6 itens superiores com 1 melhoria (+T$ 300, melhoria nativa do T20 1.6): espada longa Certeira, machado de guerra Cruel, martelo de guerra Maciça, adaga Precisa, cota de malha Reforçada e escudo pesado Ajustado;
+  - equipamento de aventura, vestuário, comida e bebida;
+  - poções de Tibar (Curar Ferimentos 2d8+2, Proteção Divina, Escudo da Fé, Físico Divino e Mente Divina), água benta e bálsamo;
+  - serviços da estalagem (estadia comum e confortável, estábulo, curandeiro e magias de 1º e 2º círculos lançadas por Belinda).
+  Sem metal arco-íris (no livro, essas armas vão para Valkaria). Caixa de T$ 600, que volta a 1d6×100+300 em "Repor estoque". Usa a arte da Belinda de apoio se ela estiver no mundo. Sem o T20 Hayd Loja ativo, só avisa. Rodar de novo só acrescenta o que falta e não mexe no que foi editado.
 
 ## O que foi inferido (não está no livro)
+- Loja da Belinda: o livro só diz que ela vende comida, roupas, utensílios, quartos e refeições e forja armas. As quantidades, o caixa, o ND da barganha e a escolha dos itens superiores são sugestões.
 - O livro não dá a CD do teste social com Tanna-Toh. A macro usa CD 15, e o presente vale +2.
 - Bartram, Tanna-Toh e o pessoal do Forte não têm ficha. Os atores têm atributos 0, Defesa 10 e 10 PV (Bartram tem os 20 PV do livro).
 - Sem desvios, Bartram fica com 15 PV. Com um desvio, fica com 10.
