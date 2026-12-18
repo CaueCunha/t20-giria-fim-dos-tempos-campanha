@@ -91,13 +91,22 @@ test("mundos das versões antigas (compêndios por ato ou por tipo) continuam li
 	assert.equal(r.criados, 0, "puxar de novo não duplica o que veio dos compêndios antigos");
 	assert.equal(doModulo(mundo), total);
 	assert.deepEqual(mundo.game.folders.map((f) => f.id).sort(), pastas, "as pastas do mundo são as mesmas de antes");
-	// links antigos (@UUID[Compendium.<mod>.ameacas.Actor.X]) levam ao compêndio da aventura
+	// links antigos (@UUID[Compendium.<mod>.ameacas.Actor.X]) levam ao compêndio da aventura, sem ler índices no ready
+	// (as rodadas únicas do Mestre, macros e aviso de versão, já feitas neste mundo)
+	await mundo.game.settings.set(MODULO, "macrosAtualizadas", "0.22.0");
+	await mundo.game.settings.set(MODULO, "avisado", mundo.game.modules.get(MODULO).version);
+	let indices = 0;
+	for (const p of mundo.game.packs) {
+		const orig = p.getIndex.bind(p);
+		p.getIndex = (...a) => (indices++, orig(...a));
+	}
 	mundo.chamarHook("ready");
 	await mundo.aguardarOcioso();
 	const red = globalThis.CONFIG.compendium.uuidRedirects;
 	const ator = mundo.game.actors.find((a) => a.getFlag("world", "fdt") === "av3");
 	assert.equal(red[`Compendium.${MODULO}.ameacas.Actor.${ator.id}`], `Compendium.${MODULO}.a1-av3-ameacas.Actor.${ator.id}`);
 	assert.equal(red[`Compendium.${MODULO}.ato1-ameacas.Actor.${ator.id}`], `Compendium.${MODULO}.a1-av3-ameacas.Actor.${ator.id}`);
+	assert.equal(indices, 0, "o ready não deve consultar o índice dos compêndios (128 idas ao servidor por cliente)");
 	mundo.encerrar();
 });
 

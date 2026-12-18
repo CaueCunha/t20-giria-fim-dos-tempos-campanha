@@ -262,7 +262,7 @@ export function escreverFontes(packs, versaoSistema) {
 			const out = comChaves(d, p.documento, null, [], versaoSistema);
 			fs.writeFileSync(path.join(dir, `${p.documento}_${slug(d.name)}_${d._id}.json`), `${JSON.stringify(out, null, 2)}\n`);
 		}
-		saida.push({ nome: p.nome, tipo: p.documento, rotulo: p.rotulo, documentos: p.docs.length, ato: p.ato, aventura: p.aventura, pastas: p.pastas });
+		saida.push({ nome: p.nome, tipo: p.documento, rotulo: p.rotulo, documentos: p.docs.length, ato: p.ato, aventura: p.aventura, pastas: p.pastas, docs: p.docs });
 	}
 	return saida;
 }
@@ -329,7 +329,21 @@ export function escreverManifesto(packs) {
 	// ficam em scripts/pacotes.mjs, e não em flags do module.json.
 	fs.writeFileSync(path.join(RAIZ, "module.json"), `${JSON.stringify(manifesto)}\n`);
 	// Para o Puxar: de que ato e aventura é cada compêndio e as pastas que ele cria no mundo.
-	const info = Object.fromEntries(packs.map((p) => [p.nome, { ato: p.ato.id, aventura: p.aventura.id, rotulo: p.aventura.rotulo, pastas: p.pastas }]));
+	// `antigos` + `ids`: os redirecionamentos de UUIDs dos compêndios antigos saem daqui no ready, sem consultar o
+	// índice de cada compêndio (eram 128 idas ao servidor por cliente ao abrir o mundo).
+	const info = Object.fromEntries(
+		packs.map((p) => [
+			p.nome,
+			{
+				ato: p.ato.id,
+				aventura: p.aventura.id,
+				rotulo: p.aventura.rotulo,
+				pastas: p.pastas,
+				antigos: [...new Set(p.docs.flatMap((d) => d.flags?.[MODULO]?.antigos ?? []))].filter((a) => a !== p.nome),
+				ids: p.docs.map((d) => d._id)
+			}
+		])
+	);
 	fs.writeFileSync(path.join(RAIZ, "scripts", "pacotes.mjs"), `// Gerado por tools/build.mjs: não edite à mão.\nexport default ${JSON.stringify(info)};\n`);
 	return manifesto;
 }

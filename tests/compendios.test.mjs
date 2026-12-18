@@ -84,6 +84,11 @@ test("module.json: um compêndio por aventura e tipo, nas pastas Ato › aventur
 		assert.match(p.name, /^(a1|a2|geral)-[a-z0-9]+-(ameacas|poderes|itens|diarios|tabelas|macros)$/);
 		const i = info[p.name];
 		assert.ok(i?.ato && i?.aventura && i?.rotulo, `${p.name}: sem ato/aventura em scripts/pacotes.mjs`);
+		// redirecionamentos de UUIDs antigos saem daqui no ready, sem ler o índice do compêndio (performance)
+		const docs = packs.find((x) => x.name === p.name).docs;
+		assert.deepEqual([...i.ids].sort(), docs.map((d) => d._id).sort(), `${p.name}: ids em scripts/pacotes.mjs desatualizados`);
+		const antigos = [...new Set(docs.flatMap((d) => d.flags?.[MODULO]?.antigos ?? []))].sort();
+		assert.deepEqual([...i.antigos].sort(), antigos, `${p.name}: antigos em scripts/pacotes.mjs desatualizados`);
 		assert.ok(i.pastas.length >= 1 && !i.pastas[0].folder && i.pastas[0].flags?.[MODULO]?.ato === i.ato, `${p.name}: a primeira pasta deve ser a do ato`);
 		for (const f of i.pastas) {
 			assert.equal(f.type, p.type, `${p.name}: pasta ${f.name} de tipo ${f.type}`);
