@@ -540,11 +540,17 @@ export async function registrarRedirecionamentos() {
 	const red = CONFIG.compendium?.uuidRedirects;
 	if (!red || typeof red !== "object") return 0;
 	let n = 0;
-	for (const c of await catalogo()) {
-		for (const antigo of c.antigos) {
-			if (antigo === c.pack.metadata?.name) continue;
-			red[`Compendium.${MODULO}.${antigo}.${c.tipo}.${c.id}`] ??= c.uuid;
-			n++;
+	// Sai de scripts/pacotes.mjs (gerado pelo build): nenhuma consulta ao servidor. Antes, cada cliente lia o índice
+	// dos 128 compêndios, um por vez, toda vez que abria o mundo.
+	for (const pack of packs()) {
+		const { antigos = [], ids = [] } = infoPack(pack);
+		const nome = pack.metadata?.name;
+		for (const antigo of antigos) {
+			if (antigo === nome) continue;
+			for (const id of ids) {
+				red[`Compendium.${MODULO}.${antigo}.${pack.documentName}.${id}`] ??= `Compendium.${pack.collection}.${pack.documentName}.${id}`;
+				n++;
+			}
 		}
 	}
 	return n;
