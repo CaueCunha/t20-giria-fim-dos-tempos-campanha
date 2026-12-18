@@ -50,11 +50,12 @@ Arquivo: `av1-cabeca-de-bartram.js` (Foundry v14, Tormenta20 1.6.x). No módulo,
   - derrubar o caldeirão (Força CD 15; falha por 5 ou mais dá 1d4 de ácido);
   - salvar Bartram.
 - **Av1 · Metal Arco-Íris:** aplica o +1 de um elemento a que o alvo seja vulnerável, ou rola um que ele não resista, ou o +6 contra corrompidos das Colinas.
-- **Av1 · Loja da Belinda (T20 Hayd Loja):** cria a Metais do Baixote Forja & Armazém como comércio do módulo **T20 Hayd Loja** (v2.0+), no estilo Vendedor: os jogadores negociam com dois cliques no token, com barganha (ND 4, +2). A prateleira tem 83 itens com preços do Livro Básico, com quantidade e reposição:
+- **Av1 · Loja da Belinda (T20 Hayd Loja):** cria a Metais do Baixote Forja & Armazém como comércio do módulo **T20 Hayd Loja** (v2.0+), no estilo Vendedor: os jogadores negociam com dois cliques no token, com barganha (ND 4, +2). A prateleira tem 97 itens com preços do Livro Básico, com quantidade e reposição:
   - armas e armaduras comuns da forja, flechas e virotes;
   - 6 itens superiores com 1 melhoria (+T$ 300, melhoria nativa do T20 1.6): espada longa Certeira, machado de guerra Cruel, martelo de guerra Maciça, adaga Precisa, cota de malha Reforçada e escudo pesado Ajustado;
   - equipamento de aventura, vestuário, comida e bebida;
   - poções de Tibar (Curar Ferimentos 2d8+2, Proteção Divina, Escudo da Fé, Físico Divino e Mente Divina), água benta e bálsamo;
+  - itens de alquimista do patamar iniciante, nada acima de T$ 50: ácido, fogo alquímico, bomba, essência de mana e os 10 catalisadores do Livro Básico (baga-de-fogo, dente-de-dragão, líquen lilás, musgo púrpura, ossos de monstro, saco de sal, seixo de âmbar, terra de cemitério, pó de cristal e pó de giz), com os preços da tabela do Livro Básico 1.3;
   - serviços da estalagem (estadia comum e confortável, estábulo, curandeiro e magias de 1º e 2º círculos lançadas por Belinda).
   Sem metal arco-íris (no livro, essas armas vão para Valkaria). Caixa de T$ 600, que volta a 1d6×100+300 em "Repor estoque". Usa a arte da Belinda de apoio se ela estiver no mundo. Sem o T20 Hayd Loja ativo, só avisa. Rodar de novo só acrescenta o que falta e não mexe no que foi editado.
 

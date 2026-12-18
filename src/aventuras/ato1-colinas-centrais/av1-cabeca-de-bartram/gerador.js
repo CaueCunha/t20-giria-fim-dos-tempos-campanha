@@ -792,6 +792,14 @@
 				["Poção de Escudo da Fé (cena)", 2, "1d2"], ["Poção de Físico Divino", 1, "1"],
 				["Poção de Mente Divina", 1, "1"], ["Água benta", 4, "1d4"], ["Bálsamo restaurador", 4, "1d4"],
 			],
+			"Alquimia (patamar iniciante)": [
+				["Ácido", 4, "1d4"], ["Fogo alquímico", 4, "1d4"], ["Bomba", 2, "1d2"], ["Essência de mana", 2, "1d2"],
+				// Catalisadores: preço da tabela do Livro Básico 1.3 (o compêndio do sistema ainda tem o preço antigo).
+				["Baga-de-Fogo", 3, "1d3", 30], ["Dente-de-Dragão", 2, "1d2", 45], ["Líquen Lilás", 2, "1d2", 30],
+				["Musgo Púrpura", 2, "1d2", 45], ["Ossos de Monstro", 2, "1d2", 45], ["Saco de Sal", 2, "1d2", 45],
+				["Seixo de Âmbar", 2, "1d2", 30], ["Terra de Cemitério", 2, "1d2", 30], ["Pó de Cristal", 1, "1", 30],
+				["Pó de Giz", 1, "1", 30],
+			],
 		};
 
 		/* Itens superiores: [base, melhoria, +T$]. 1 melhoria = +T$ 300 (Livro Básico, p. 164). */
@@ -872,11 +880,12 @@
 		const criar = [];
 
 		for (const [secao, lista] of Object.entries(ESTOQUE)) {
-			for (const [nome, qtd, repor] of lista) {
+			for (const [nome, qtd, repor, preco] of lista) {
 				if (jaTem.has(norm(nome))) continue;
 				const data = await doCompendio(nome);
 				if (!data) continue;
 				data.system.qtd = qtd;
+				if (preco !== undefined) data.system.preco = preco;
 				if (repor === "inf") foundry.utils.setProperty(data, `flags.${LOJA}.ilimitado`, true);
 				else foundry.utils.setProperty(data, `flags.${LOJA}.reposicao`, repor);
 				foundry.utils.setProperty(data, `flags.world.${TAG}`, secao);
@@ -989,7 +998,7 @@
 					`${linkMacro("Rastro")}: os testes estendidos do rastro de Bartram (CD 12) e dos criminosos (CD 15), com a ajuda, as perícias de uso único e a colina calcinada.`,
 					`${linkMacro("Orcs")}: dá os nomes de deuses aos tokens, espreita, rendição e Furtividade para chegar ao ritual.`,
 					`${linkMacro("Tanna-Toh")}, ${linkMacro("Ritual")} e ${linkMacro("Metal")}.`,
-					`${linkMacro("Loja")}: cria a Metais do Baixote como loja do módulo <b>T20 Hayd Loja</b> (v2.0+): armas e armaduras da forja, 6 itens superiores, equipamento, comida, poções de Tibar e os serviços da estalagem, com preços do Livro Básico. Sem metal arco-íris.`
+					`${linkMacro("Loja")}: cria a Metais do Baixote como loja do módulo <b>T20 Hayd Loja</b> (v2.0+): armas e armaduras da forja, 6 itens superiores, equipamento, comida, poções de Tibar, itens de alquimista do patamar iniciante e os serviços da estalagem, com preços do Livro Básico. Sem metal arco-íris.`
 				])}
 				<h3>Contingência: jogadores apáticos</h3>
 				<p>Se o grupo só rola dados sem interagir, role uma vez nos Encontros nas Colinas Centrais. No fim da sessão, pergunte se um estilo mais focado em combate ou mais conduzido pelo Mestre agradaria mais.</p>`, 100),

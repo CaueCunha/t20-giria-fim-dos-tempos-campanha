@@ -66,8 +66,13 @@ test("com o T20 Hayd Loja, cria a loja da Belinda", async () => {
 	assert.equal(loja.img, apoio.img);
 
 	const item = (n) => loja.items.find((i) => i.name === n);
-	assert.equal(loja.items.size, 83);
+	assert.equal(loja.items.size, 97);
 	assert.equal(item("Espada longa").system.preco, 15);
+	// Alquimista (patamar iniciante): catalisadores com o preço do Livro Básico 1.3, nada acima de T$ 50.
+	assert.equal(item("Ossos de Monstro").system.preco, 45);
+	assert.equal(item("Baga-de-Fogo").system.preco, 30);
+	assert.equal(item("Fogo alquímico").system.preco, 10);
+	for (const n of ["Ácido", "Bomba", "Essência de mana", "Ossos de Monstro", "Pó de Giz"]) assert.ok(item(n)?.system.preco <= 50, n);
 	assert.equal(item("Espada longa").getFlag(LOJA, "reposicao"), "1d4");
 	assert.equal(item("Ração de viagem").getFlag(LOJA, "ilimitado"), true);
 	assert.equal(item("Poção de Curar Ferimentos (2d8+2 PV)").system.preco, 30);
@@ -93,6 +98,6 @@ test("rodar de novo só acrescenta o que falta", async () => {
 	await mundo.aguardarOcioso();
 	assert.deepEqual(problemas(mundo, { avisos: true }), []);
 	assert.equal(mundo.game.actors.filter((a) => a.type === TIPO).length, 1);
-	assert.equal(loja.items.size, 83);
+	assert.equal(loja.items.size, 97);
 	assert.equal(loja.items.find((i) => i.name === "Espada longa").system.preco, 20, "o que o Mestre editou fica como está");
 });
