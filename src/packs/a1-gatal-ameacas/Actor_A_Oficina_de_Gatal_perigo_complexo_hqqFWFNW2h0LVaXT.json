@@ -16,11 +16,12 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "58e97a0c",
+      "assinatura": "e2c3b6cb",
       "assinaturas": [
         "048d20b5",
         "44e6ac0c",
-        "58e97a0c"
+        "58e97a0c",
+        "e2c3b6cb"
       ]
     }
   },
@@ -937,7 +938,7 @@
       },
       "system": {
         "description": {
-          "value": "<p>Uma hora de trabalho. Perícias: perc ou inve (ou outra que o Mestre aceite).</p><p>Acha 3 objetos de inspiração e devolve todos os objetos sumidos.</p>",
+          "value": "<p>Uma hora de trabalho. Perícias: perc ou inve (ou outra que o Mestre aceite).</p><p>Tira dos escombros 3 objetos ainda soterrados (+1 a cada 5 acima da CD), que passam a estar à vista para fabricar, e devolve todos os objetos sumidos.</p>",
           "unidentified": ""
         },
         "tipo": "ability",
