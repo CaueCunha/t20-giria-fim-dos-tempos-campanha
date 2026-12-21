@@ -6,11 +6,11 @@ Guia da macro `a1-especial-de-gatal.js` (Foundry v14, sistema Tormenta20 do Viza
 
 | Tipo | Conteúdo |
 |---|---|
-| Atores | Garbin (a Fada Madrinha disfarçada, com 0 PV), os seis amigos (Halinn, Yrma, Berent, Larsen, Enoa, Nan; o deus de cada um só aparece na biografia do Mestre) e um Gnoll do compêndio para a contingência |
+| Atores | Garbin (a Fada Madrinha disfarçada, com 0 PV), a ficha do perigo complexo A Oficina de Gatal, os seis amigos (Halinn, Yrma, Berent, Larsen, Enoa, Nan; o deus de cada um só aparece na biografia do Mestre) e um Gnoll do compêndio para a contingência |
 | Itens | Os presentes dos amigos: Flauta Animalizante, Balança Moral, Alev (5 usos), Criadora de Meios (alabarda com 3 rerrolagens), Copo de Ar (5 usos), Truque na Mágica |
-| Tabelas | Matérias-primas para Presentes (os 100 objetos, 1d100) e Garbin Agora Parece... |
-| Diário | Guia do Mestre, poema de abertura (handout), Garbin e a Oficina, A Lista de Garbin (handout sem os deuses), Fabricação, Então É Gatal (quem é quem), Os Presentes, Contingência e Epílogo, O Que Sobrou na Oficina (handout com os 100 objetos) |
-| Macros | Oficina de Gatal, Garbin Muda de Novo, Perseguição aos Gnolls, Usar Presente de Gatal |
+| Tabelas | Matérias-primas para Presentes (os 100 objetos, 1d100), Contratempos da Oficina (1d6) e Garbin Agora Parece... |
+| Diário | Guia do Mestre, poema de abertura (handout), Garbin e a Oficina, A Lista de Garbin (handout sem os deuses), Fabricação, Perigo Complexo · A Oficina de Gatal, Então É Gatal (quem é quem), Os Presentes, Contingência e Epílogo, O Que Sobrou na Oficina (handout com os 100 objetos) |
+| Macros | Oficina de Gatal, A Oficina (perigo complexo), Garbin Muda de Novo, Perseguição aos Gnolls, Usar Presente de Gatal |
 
 ## Na mesa
 
@@ -21,6 +21,11 @@ Guia da macro `a1-especial-de-gatal.js` (Foundry v14, sistema Tormenta20 do Viza
   - Conta as horas de cada um e recusa quem não tem mais tempo até a meia-noite. Avisa quando dá meia-noite.
   - **Entregar:** soma +5 por objeto extra e as caixas (combina, espírito gatalino, embrulho). Se fabricação + entrega chegar a 80, o presente do amigo vai direto para a ficha de quem entregou. O deus é revelado só para o Mestre, por sussurro.
   - Também sorteia 3 objetos de inspiração, lista o que sobrou, mostra o relógio e zera a noite.
+- **A Oficina (perigo complexo, ND 3):** a fabricação como perigo complexo (adaptação nossa; o livro não traz um).
+  - Objetivo: seis presentes prontos até a meia-noite. São 5 rodadas de uma hora; cada personagem faz uma ação por hora.
+  - **Começar a hora** rola 1d6 em Contratempos da Oficina: nevasca pela janela (Fortitude CD 15 ou –2 na hora), ferramenta quebrada (–5 para fabricar de um personagem), objeto sumido nos escombros, Garbin muda de novo (e dá conselho), calmaria, espírito gatalino (+2 na hora).
+  - Ações novas: Vasculhar os escombros (Percepção/Investigação CD 15), Salvar um objeto estragado (Ofício CD 20), Estudar a lista de Garbin (Intuição/Conhecimento CD 20: presente combina, +5), Embrulhar (Ofício/Atuação CD 15: preparo especial, +5), Tapar a janela (CD 15), Consertar a ferramenta (Ofício CD 15), Ouvir Garbin (Diplomacia CD 15: +2 no próximo fabricar).
+  - A Oficina de Gatal lê o mesmo estado: o teste de fabricar já soma frio, ferramenta, espírito e conselho; objetos sumidos ficam indisponíveis; a entrega soma sozinha os +5 de Estudar e Embrulhar.
 - **Garbin Muda de Novo:** a cada uso, Garbin é de outra raça (humano idoso, hynne, anão, elfo baixinho e depois cada vez mais forçado). A imagem do ator e dos tokens muda junto.
 - **Perseguição aos Gnolls:** a contingência Sem Espírito Gatalino. Cada uso encontra o próximo amigo e uma parte dos objetos espalhados na neve.
 - **Usar Presente de Gatal:** com o token do portador selecionado, gasta um uso. A Criadora de Meios perde o martelo, a ponta de lança e o machado, e some no terceiro uso.
@@ -32,6 +37,8 @@ Guia da macro `a1-especial-de-gatal.js` (Foundry v14, sistema Tormenta20 do Viza
 - **Perseguição:** o livro diz que perto de cada amigo há "uma parte" da lista. A macro divide os 100 objetos em seis partes, na ordem.
 - **Garbin a partir da sílfide:** o livro só dá as quatro primeiras raças e manda "forçar a barra". As outras são sugestões.
 - **Fichas dos amigos:** ND 20 e valores altos só para terem token. Eles não lutam.
+
+- **Perigo complexo A Oficina de Gatal:** tudo inferido (formato do Livro Básico, CDs no padrão dos perigos de ND baixo). As regras de fabricação e entrega continuam as do livro.
 
 ## Limitações
 

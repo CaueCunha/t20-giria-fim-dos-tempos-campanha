@@ -2,12 +2,12 @@
 
 ## Ato 1 · Colinas Centrais
 
-- Ameaças e NPCs: 139 documento(s)
+- Ameaças e NPCs: 140 documento(s)
 - Poderes: 47 documento(s)
 - Itens: 43 documento(s)
 - Diários: 9 documento(s)
-- Tabelas: 15 documento(s)
-- Macros: 53 documento(s)
+- Tabelas: 16 documento(s)
+- Macros: 54 documento(s)
 
 ### Ligações com o sistema (122)
 
@@ -432,11 +432,11 @@
 - `a1-templo-diarios` (Templo do Vácuo · Diários): 1 documento(s)
 - `a1-templo-tabelas` (Templo do Vácuo · Tabelas): 3 documento(s)
 - `a1-templo-macros` (Templo do Vácuo · Macros): 7 documento(s)
-- `a1-gatal-ameacas` (Especial de Gatal · Ameaças e NPCs): 8 documento(s)
+- `a1-gatal-ameacas` (Especial de Gatal · Ameaças e NPCs): 9 documento(s)
 - `a1-gatal-itens` (Especial de Gatal · Itens): 6 documento(s)
 - `a1-gatal-diarios` (Especial de Gatal · Diários): 1 documento(s)
-- `a1-gatal-tabelas` (Especial de Gatal · Tabelas): 2 documento(s)
-- `a1-gatal-macros` (Especial de Gatal · Macros): 4 documento(s)
+- `a1-gatal-tabelas` (Especial de Gatal · Tabelas): 3 documento(s)
+- `a1-gatal-macros` (Especial de Gatal · Macros): 5 documento(s)
 - `a1-colinas-ameacas` (Encontros nas Colinas Centrais · Ameaças e NPCs): 28 documento(s)
 - `a1-colinas-itens` (Encontros nas Colinas Centrais · Itens): 8 documento(s)
 - `a1-colinas-diarios` (Encontros nas Colinas Centrais · Diários): 1 documento(s)
