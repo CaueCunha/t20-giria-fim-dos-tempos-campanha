@@ -1,7 +1,7 @@
 {
   "name": "Nan Hierofante",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/retratos/nan.webp",
   "folder": null,
   "flags": {
     "world": {
@@ -16,9 +16,10 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "76b938ae",
+      "assinatura": "dfeb2c10",
       "assinaturas": [
-        "76b938ae"
+        "76b938ae",
+        "dfeb2c10"
       ]
     }
   },
@@ -34,7 +35,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg"
+      "src": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/tokens/nan.webp"
     },
     "sight": {
       "enabled": true

@@ -1,7 +1,7 @@
 {
   "name": "Larsen Pugnaz",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/retratos/larsen.webp",
   "folder": null,
   "flags": {
     "world": {
@@ -16,9 +16,10 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "53233670",
+      "assinatura": "0706a4e8",
       "assinaturas": [
-        "53233670"
+        "53233670",
+        "0706a4e8"
       ]
     }
   },
@@ -34,7 +35,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg"
+      "src": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/tokens/larsen.webp"
     },
     "sight": {
       "enabled": true

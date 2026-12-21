@@ -1,7 +1,7 @@
 {
   "name": "Yrma, a Reguladora",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/retratos/yrma.webp",
   "folder": null,
   "flags": {
     "world": {
@@ -16,9 +16,10 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "b47f2083",
+      "assinatura": "760b6353",
       "assinaturas": [
-        "b47f2083"
+        "b47f2083",
+        "760b6353"
       ]
     }
   },
@@ -34,7 +35,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg"
+      "src": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/tokens/yrma.webp"
     },
     "sight": {
       "enabled": true
