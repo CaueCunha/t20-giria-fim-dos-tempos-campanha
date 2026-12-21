@@ -7,7 +7,7 @@
 - Itens: 43 documento(s)
 - Diários: 9 documento(s)
 - Tabelas: 16 documento(s)
-- Macros: 54 documento(s)
+- Macros: 55 documento(s)
 
 ### Ligações com o sistema (122)
 
@@ -436,7 +436,7 @@
 - `a1-gatal-itens` (Especial de Gatal · Itens): 6 documento(s)
 - `a1-gatal-diarios` (Especial de Gatal · Diários): 1 documento(s)
 - `a1-gatal-tabelas` (Especial de Gatal · Tabelas): 3 documento(s)
-- `a1-gatal-macros` (Especial de Gatal · Macros): 5 documento(s)
+- `a1-gatal-macros` (Especial de Gatal · Macros): 6 documento(s)
 - `a1-colinas-ameacas` (Encontros nas Colinas Centrais · Ameaças e NPCs): 28 documento(s)
 - `a1-colinas-itens` (Encontros nas Colinas Centrais · Itens): 8 documento(s)
 - `a1-colinas-diarios` (Encontros nas Colinas Centrais · Diários): 1 documento(s)
