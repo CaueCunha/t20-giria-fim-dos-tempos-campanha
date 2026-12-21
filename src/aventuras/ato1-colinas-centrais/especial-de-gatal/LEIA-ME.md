@@ -10,7 +10,8 @@ Guia da macro `a1-especial-de-gatal.js` (Foundry v14, sistema Tormenta20 do Viza
 | Itens | Os presentes dos amigos: Flauta Animalizante, Balança Moral, Alev (5 usos), Criadora de Meios (alabarda com 3 rerrolagens), Copo de Ar (5 usos), Truque na Mágica |
 | Tabelas | Matérias-primas para Presentes (os 100 objetos, 1d100), Contratempos da Oficina (1d6) e Garbin Agora Parece... |
 | Diário | Guia do Mestre, poema de abertura (handout), Garbin e a Oficina, A Lista de Garbin (handout sem os deuses), Fabricação, Perigo Complexo · A Oficina de Gatal, Então É Gatal (quem é quem), Os Presentes, Contingência e Epílogo, O Que Sobrou na Oficina (handout com os 100 objetos) |
-| Macros | Oficina de Gatal, A Oficina (perigo complexo), Garbin Muda de Novo, Perseguição aos Gnolls, Usar Presente de Gatal |
+| Macros | Oficina de Gatal, A Oficina (perigo complexo), Garbin Muda de Novo, Perseguição aos Gnolls, Usar Presente de Gatal, Montar cenas dos mapas |
+| Cenas | Macro **Gatal · Montar cenas dos mapas**: a Oficina de Garbin (mapa do Cauê, 11 × 16 quadrados de 1,5 m), com paredes, porta lateral e porta dos fundos, a frente aberta para o pátio como no mapa, velas e notas do Mestre (imagem em `assets/arco1/especial-de-gatal/mapas`). Confira as paredes no editor antes da sessão. |
 
 ## Na mesa
 

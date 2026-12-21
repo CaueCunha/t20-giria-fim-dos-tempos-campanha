@@ -1,0 +1,44 @@
+{
+  "name": "Gatal · Montar cenas dos mapas",
+  "type": "script",
+  "img": "icons/svg/house.svg",
+  "folder": null,
+  "flags": {
+    "world": {
+      "fdt": "a1gatal"
+    },
+    "giriarpg-fim-dos-tempos": {
+      "ato": "ato1",
+      "aventura": "a1-especial-de-gatal",
+      "pasta": "zODnB58HDAdF5oB2",
+      "antigos": [
+        "ato1-macros",
+        "macros"
+      ],
+      "assinatura": "ea825f76",
+      "assinaturas": [
+        "ea825f76"
+      ]
+    }
+  },
+  "command": "// Fim dos Tempos · Arco 1 · Especial de Gatal · gerado por a1-especial-de-gatal.js\nawait (async function macroCenas() {\n\t\tconst DIR = \"modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/mapas\";\n\t\tconst TIPOS = {\n\t\t\tparede: { move: 20, sight: 20, light: 20, sound: 20 },\n\t\t\tporta: { move: 20, sight: 20, light: 20, sound: 20, door: 1, ds: 0 }\n\t\t};\n\t\tconst LUZ = {\n\t\t\tvela: { bright: 1, dim: 3, color: \"#ffb35c\", alpha: 0.35, animation: { type: \"torch\", speed: 2, intensity: 2 } },\n\t\t\tlampiao: { bright: 2, dim: 5, color: \"#ffc070\", alpha: 0.4, animation: { type: \"torch\", speed: 2, intensity: 2 } }\n\t\t};\n\t\tconst CENAS = [\n\t\t\t{\n\t\t\t\tid: \"gatal-oficina\", nome: \"Gatal · Oficina de Garbin\", arquivo: \"oficina-de-gatal\", w: 11, h: 16, k: 100 / 70, escuro: 0.6,\n\t\t\t\tparedes: [\n\t\t\t\t\t[\"parede\", [70, 210, 70, 143, 702, 143, 702, 405, 485, 405, 485, 488]],\n\t\t\t\t\t[\"parede\", [485, 702, 485, 775, 702, 775, 702, 1045, 212, 1045]],\n\t\t\t\t\t[\"porta\", [212, 1045, 140, 1045]],\n\t\t\t\t\t[\"parede\", [140, 1045, 70, 1045, 70, 282]],\n\t\t\t\t\t[\"porta\", [70, 282, 70, 210]]\n\t\t\t\t],\n\t\t\t\tluzes: [[\"lampiao\", 330, 265], [\"vela\", 160, 515], [\"vela\", 160, 790], [\"vela\", 600, 165], [\"vela\", 655, 880], [\"vela\", 360, 1005]],\n\t\t\t\tnotas: [\n\t\t\t\t\t[415, 590, \"Garbin caído no chão com 0 PV (Parte 1). Macro Gatal · Garbin Muda de Novo troca a raça e o token\"],\n\t\t\t\t\t[560, 595, \"Frente aberta da oficina: a nevasca entra por aqui e os seis amigos chegam à meia-noite (Parte 4)\"],\n\t\t\t\t\t[175, 650, \"Mesa comprida: a entrega dos presentes (Então É Gatal)\"],\n\t\t\t\t\t[330, 300, \"Bancada: tecidos, livros, alaúde e ferramentas (fabricação)\"],\n\t\t\t\t\t[570, 360, \"Engrenagens e caixotes: matéria-prima\"],\n\t\t\t\t\t[660, 900, \"Prateleira de enfeites: ovos pintados, papéis e bugigangas\"],\n\t\t\t\t\t[420, 1005, \"Bancada das engrenagens\"],\n\t\t\t\t\t[300, 440, \"Perigo complexo A Oficina de Gatal (ND 3): macro Gatal · A Oficina (perigo complexo). Objetos para fabricar: Gatal · Oficina de Gatal\"]\n\t\t\t\t]\n\t\t\t}\n\t\t];\n\n\t\t// Miniatura (thumb) da cena: no v14 a imagem fica no nível (Level) e o Foundry não gera a miniatura sozinho.\n\t\tconst gerarThumb = async (cena) => {\n\t\t\ttry {\n\t\t\t\tconst nivel = cena.levels?.contents?.[0];\n\t\t\t\tconst t = await cena.createThumbnail(nivel ? { level: nivel } : {});\n\t\t\t\tif (t?.thumb) await cena.update({ thumb: t.thumb });\n\t\t\t} catch (e) {\n\t\t\t\tconsole.warn(`${cena.name}: miniatura não gerada`, e);\n\t\t\t}\n\t\t};\n\t\tconst ids = new Set(CENAS.map((c) => c.id));\n\t\tconst existentes = game.scenes.filter((s) => ids.has(s.getFlag(\"world\", \"fdtCena\")));\n\t\tlet recriar = false;\n\t\tif (existentes.length) {\n\t\t\trecriar = await foundry.applications.api.DialogV2.confirm({\n\t\t\t\twindow: { title: \"Gatal: cena da Oficina\" },\n\t\t\t\tcontent: `<p>A cena da Oficina de Garbin já foi criada por esta macro.</p>\n\t\t\t\t\t<p><b>Sim</b> apaga a cena e cria de novo (tokens, paredes e ajustes feitos à mão nela se perdem).<br>\n\t\t\t\t\t<b>Não</b> mantém a que existe.</p>`\n\t\t\t});\n\t\t\tif (recriar) await Scene.deleteDocuments(existentes.map((s) => s.id));\n\t\t}\n\t\tconst ja = new Set(recriar ? [] : existentes.map((s) => s.getFlag(\"world\", \"fdtCena\")));\n\t\tconst diario = game.journal.find((j) => j.name === \"Arco 1 · Especial de Gatal\");\n\t\tconst criadas = [];\n\t\tconst pulei = [];\n\t\tfor (const c of CENAS) {\n\t\t\tif (ja.has(c.id)) {\n\t\t\t\tconst velha = existentes.find((s) => s.getFlag(\"world\", \"fdtCena\") === c.id);\n\t\t\t\tif (velha && !velha.thumb) await gerarThumb(velha);\n\t\t\t\tpulei.push(c.nome);\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t\tconst src = `${DIR}/${c.arquivo}.webp`;\n\t\t\tconst W = c.w * 100;\n\t\t\tconst H = c.h * 100;\n\t\t\t// A margem (padding) da cena desloca a imagem: o Foundry arredonda a margem para quadrados inteiros.\n\t\t\tconst g = 100;\n\t\t\tconst dx = Math.ceil((0.1 * W) / g) * g;\n\t\t\tconst dy = Math.ceil((0.1 * H) / g) * g;\n\t\t\tconst px = (v, max) => Math.min(max, Math.max(0, Math.round(v * c.k)));\n\t\t\tconst walls = [];\n\t\t\tfor (const [tipo, p] of c.paredes) {\n\t\t\t\tfor (let i = 0; i + 3 < p.length; i += 2) walls.push({ c: [px(p[i], W) + dx, px(p[i + 1], H) + dy, px(p[i + 2], W) + dx, px(p[i + 3], H) + dy], ...TIPOS[tipo] });\n\t\t\t}\n\t\t\tconst cena = await Scene.create({\n\t\t\t\tname: c.nome,\n\t\t\t\tnavigation: false,\n\t\t\t\twidth: W,\n\t\t\t\theight: H,\n\t\t\t\tpadding: 0.1,\n\t\t\t\tbackgroundColor: \"#111111\",\n\t\t\t\tgrid: { type: 1, size: g, distance: 1.5, units: \"m\" },\n\t\t\t\ttokenVision: true,\n\t\t\t\tenvironment: { darknessLevel: c.escuro, globalLight: { enabled: false } },\n\t\t\t\twalls,\n\t\t\t\tlights: c.luzes.map(([t, x, y]) => ({ x: px(x, W) + dx, y: px(y, H) + dy, config: { ...LUZ[t] } })),\n\t\t\t\tnotes: c.notas.map(([x, y, text]) => ({ x: px(x, W) + dx, y: px(y, H) + dy, text, entryId: diario?.id ?? null, iconSize: 32, texture: { src: \"icons/svg/book.svg\" } })),\n\t\t\t\tflags: { world: { fdtCena: c.id } }\n\t\t\t});\n\t\t\t// v14: a imagem fica no nível (Level) da cena. Sem níveis (versões antigas), vai em background.\n\t\t\ttry {\n\t\t\t\tconst niveis = cena.levels;\n\t\t\t\tif (niveis && niveis.size) await cena.updateEmbeddedDocuments(\"Level\", [{ _id: niveis.contents[0].id, background: { src } }]);\n\t\t\t\telse if (niveis) await cena.createEmbeddedDocuments(\"Level\", [{ name: \"Térreo\", elevation: { bottom: 0, top: 20 }, background: { src } }]);\n\t\t\t\telse await cena.update({ \"background.src\": src });\n\t\t\t} catch (e) {\n\t\t\t\tconsole.error(e);\n\t\t\t\tui.notifications.warn(`${c.nome}: não consegui pôr a imagem sozinho. Escolha ${src} nas configurações da cena.`);\n\t\t\t}\n\t\t\tawait gerarThumb(cena);\n\t\t\tcriadas.push(cena);\n\t\t}\n\t\tconst lista = criadas.map((s) => `<li>@UUID[${s.uuid}]{${s.name}}</li>`).join(\"\");\n\t\tChatMessage.create({\n\t\t\twhisper: [game.user.id],\n\t\t\tcontent: `<h3>Gatal · Cena da Oficina</h3>${criadas.length ? `<p>Criada:</p><ul>${lista}</ul>` : \"<p>Nenhuma cena nova.</p>\"}${pulei.length ? `<p>Já existia (não mexi): ${pulei.join(\", \")}.</p>` : \"\"}<p style=\"font-size:0.85em\">Grid de 1,5 m, paredes, duas portas (lateral e fundos), velas e notas do Mestre. A frente da oficina, para o pátio, fica aberta como no mapa. As paredes foram traçadas sobre a imagem: confira no editor de paredes antes da sessão.</p>`\n\t\t});\n\t})();",
+  "_id": "LtnfT8JaoGBLJdNE",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.366",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.4",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "author": null,
+  "scope": "global",
+  "_key": "!macros!LtnfT8JaoGBLJdNE"
+}

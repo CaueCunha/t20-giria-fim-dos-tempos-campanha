@@ -927,6 +927,124 @@
 		ChatMessage.create({ content: html });
 	}
 
+	/* Macro: monta a cena da Oficina de Garbin com o mapa do Cauê (grid, paredes, portas, luzes e notas do Mestre).
+	 * O mapa original tem 770 × 1120 px com quadrados de 70 px (11 × 16); a imagem do módulo foi ampliada para
+	 * 100 px por quadrado (1,5 m), e "k" converte as coordenadas traçadas no original. Confira no editor de
+	 * paredes. A cena que já existe não é tocada, a não ser que o Mestre peça. */
+	async function macroCenas() {
+		const DIR = "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/mapas";
+		const TIPOS = {
+			parede: { move: 20, sight: 20, light: 20, sound: 20 },
+			porta: { move: 20, sight: 20, light: 20, sound: 20, door: 1, ds: 0 }
+		};
+		const LUZ = {
+			vela: { bright: 1, dim: 3, color: "#ffb35c", alpha: 0.35, animation: { type: "torch", speed: 2, intensity: 2 } },
+			lampiao: { bright: 2, dim: 5, color: "#ffc070", alpha: 0.4, animation: { type: "torch", speed: 2, intensity: 2 } }
+		};
+		const CENAS = [
+			{
+				id: "gatal-oficina", nome: "Gatal · Oficina de Garbin", arquivo: "oficina-de-gatal", w: 11, h: 16, k: 100 / 70, escuro: 0.6,
+				paredes: [
+					["parede", [70, 210, 70, 143, 702, 143, 702, 405, 485, 405, 485, 488]],
+					["parede", [485, 702, 485, 775, 702, 775, 702, 1045, 212, 1045]],
+					["porta", [212, 1045, 140, 1045]],
+					["parede", [140, 1045, 70, 1045, 70, 282]],
+					["porta", [70, 282, 70, 210]]
+				],
+				luzes: [["lampiao", 330, 265], ["vela", 160, 515], ["vela", 160, 790], ["vela", 600, 165], ["vela", 655, 880], ["vela", 360, 1005]],
+				notas: [
+					[415, 590, "Garbin caído no chão com 0 PV (Parte 1). Macro Gatal · Garbin Muda de Novo troca a raça e o token"],
+					[560, 595, "Frente aberta da oficina: a nevasca entra por aqui e os seis amigos chegam à meia-noite (Parte 4)"],
+					[175, 650, "Mesa comprida: a entrega dos presentes (Então É Gatal)"],
+					[330, 300, "Bancada: tecidos, livros, alaúde e ferramentas (fabricação)"],
+					[570, 360, "Engrenagens e caixotes: matéria-prima"],
+					[660, 900, "Prateleira de enfeites: ovos pintados, papéis e bugigangas"],
+					[420, 1005, "Bancada das engrenagens"],
+					[300, 440, "Perigo complexo A Oficina de Gatal (ND 3): macro Gatal · A Oficina (perigo complexo). Objetos para fabricar: Gatal · Oficina de Gatal"]
+				]
+			}
+		];
+
+		// Miniatura (thumb) da cena: no v14 a imagem fica no nível (Level) e o Foundry não gera a miniatura sozinho.
+		const gerarThumb = async (cena) => {
+			try {
+				const nivel = cena.levels?.contents?.[0];
+				const t = await cena.createThumbnail(nivel ? { level: nivel } : {});
+				if (t?.thumb) await cena.update({ thumb: t.thumb });
+			} catch (e) {
+				console.warn(`${cena.name}: miniatura não gerada`, e);
+			}
+		};
+		const ids = new Set(CENAS.map((c) => c.id));
+		const existentes = game.scenes.filter((s) => ids.has(s.getFlag("world", "fdtCena")));
+		let recriar = false;
+		if (existentes.length) {
+			recriar = await foundry.applications.api.DialogV2.confirm({
+				window: { title: "Gatal: cena da Oficina" },
+				content: `<p>A cena da Oficina de Garbin já foi criada por esta macro.</p>
+					<p><b>Sim</b> apaga a cena e cria de novo (tokens, paredes e ajustes feitos à mão nela se perdem).<br>
+					<b>Não</b> mantém a que existe.</p>`
+			});
+			if (recriar) await Scene.deleteDocuments(existentes.map((s) => s.id));
+		}
+		const ja = new Set(recriar ? [] : existentes.map((s) => s.getFlag("world", "fdtCena")));
+		const diario = game.journal.find((j) => j.name === "Arco 1 · Especial de Gatal");
+		const criadas = [];
+		const pulei = [];
+		for (const c of CENAS) {
+			if (ja.has(c.id)) {
+				const velha = existentes.find((s) => s.getFlag("world", "fdtCena") === c.id);
+				if (velha && !velha.thumb) await gerarThumb(velha);
+				pulei.push(c.nome);
+				continue;
+			}
+			const src = `${DIR}/${c.arquivo}.webp`;
+			const W = c.w * 100;
+			const H = c.h * 100;
+			// A margem (padding) da cena desloca a imagem: o Foundry arredonda a margem para quadrados inteiros.
+			const g = 100;
+			const dx = Math.ceil((0.1 * W) / g) * g;
+			const dy = Math.ceil((0.1 * H) / g) * g;
+			const px = (v, max) => Math.min(max, Math.max(0, Math.round(v * c.k)));
+			const walls = [];
+			for (const [tipo, p] of c.paredes) {
+				for (let i = 0; i + 3 < p.length; i += 2) walls.push({ c: [px(p[i], W) + dx, px(p[i + 1], H) + dy, px(p[i + 2], W) + dx, px(p[i + 3], H) + dy], ...TIPOS[tipo] });
+			}
+			const cena = await Scene.create({
+				name: c.nome,
+				navigation: false,
+				width: W,
+				height: H,
+				padding: 0.1,
+				backgroundColor: "#111111",
+				grid: { type: 1, size: g, distance: 1.5, units: "m" },
+				tokenVision: true,
+				environment: { darknessLevel: c.escuro, globalLight: { enabled: false } },
+				walls,
+				lights: c.luzes.map(([t, x, y]) => ({ x: px(x, W) + dx, y: px(y, H) + dy, config: { ...LUZ[t] } })),
+				notes: c.notas.map(([x, y, text]) => ({ x: px(x, W) + dx, y: px(y, H) + dy, text, entryId: diario?.id ?? null, iconSize: 32, texture: { src: "icons/svg/book.svg" } })),
+				flags: { world: { fdtCena: c.id } }
+			});
+			// v14: a imagem fica no nível (Level) da cena. Sem níveis (versões antigas), vai em background.
+			try {
+				const niveis = cena.levels;
+				if (niveis && niveis.size) await cena.updateEmbeddedDocuments("Level", [{ _id: niveis.contents[0].id, background: { src } }]);
+				else if (niveis) await cena.createEmbeddedDocuments("Level", [{ name: "Térreo", elevation: { bottom: 0, top: 20 }, background: { src } }]);
+				else await cena.update({ "background.src": src });
+			} catch (e) {
+				console.error(e);
+				ui.notifications.warn(`${c.nome}: não consegui pôr a imagem sozinho. Escolha ${src} nas configurações da cena.`);
+			}
+			await gerarThumb(cena);
+			criadas.push(cena);
+		}
+		const lista = criadas.map((s) => `<li>@UUID[${s.uuid}]{${s.name}}</li>`).join("");
+		ChatMessage.create({
+			whisper: [game.user.id],
+			content: `<h3>Gatal · Cena da Oficina</h3>${criadas.length ? `<p>Criada:</p><ul>${lista}</ul>` : "<p>Nenhuma cena nova.</p>"}${pulei.length ? `<p>Já existia (não mexi): ${pulei.join(", ")}.</p>` : ""}<p style="font-size:0.85em">Grid de 1,5 m, paredes, duas portas (lateral e fundos), velas e notas do Mestre. A frente da oficina, para o pátio, fica aberta como no mapa. As paredes foram traçadas sobre a imagem: confira no editor de paredes antes da sessão.</p>`
+		});
+	}
+
 	const PERICIAS = { ofic: "Ofício (o melhor)", dipl: "Diplomacia", enga: "Enganação", atua: "Atuação", nobr: "Nobreza", inti: "Intimidação", intu: "Intuição", conh: "Conhecimento", mist: "Misticismo", reli: "Religião", sobr: "Sobrevivência", ades: "Adestramento", cura: "Cura", ladi: "Ladinagem", atle: "Atletismo", acro: "Acrobacia", pont: "Pontaria", luta: "Luta", inve: "Investigação", perc: "Percepção", guer: "Guerra", furt: "Furtividade" };
 	const NOMES_PRESENTES = { flauta: "Flauta Animalizante", balanca: "Balança Moral", alev: "Alev, a vela de escuridão", criadora: "Criadora de Meios", copo: "Copo de Ar", truque: "Truque na Mágica" };
 	const macro = (name, img, fn, dados = null) => ({
@@ -942,7 +1060,8 @@
 		macro("Gatal · A Oficina (perigo complexo)", `${ARTE}/oficina-contratempos.webp`, macroPerigo, { amigos: AMIGOS, objetos: OBJETOS, pericias: PERICIAS, contratempos: CONTRATEMPOS, acoes: ACOES_PERIGO }),
 		macro("Gatal · Garbin Muda de Novo", `${T20I}/racas/hynne.webp`, macroGarbin, { garbin: GARBIN }),
 		macro("Gatal · Perseguição aos Gnolls", `${T20I}/ameacas/gnoll.png`, macroPerseguicao, { amigos: AMIGOS, objetos: OBJETOS }),
-		macro("Gatal · Usar Presente de Gatal", `${T20I}/itens/gerais/flauta-mistica.webp`, macroUsar)
+		macro("Gatal · Usar Presente de Gatal", `${T20I}/itens/gerais/flauta-mistica.webp`, macroUsar),
+		macro("Gatal · Montar cenas dos mapas", "icons/svg/house.svg", macroCenas)
 	]);
 	const linkMacro = (trecho) => {
 		const m = macros.find((x) => x.name.includes(trecho));
@@ -981,6 +1100,7 @@
 					<li>${linkMacro("Garbin")}: a cada uso, Garbin é de outra raça (e o token muda).</li>
 					<li>${linkMacro("Perseguição")}: a contingência Sem Espírito Gatalino.</li>
 					<li>${linkMacro("Usar")}: gasta os usos dos presentes (e a alabarda que se desfaz).</li>
+					<li>${linkMacro("Montar cenas")}: cria a cena da Oficina de Garbin com o mapa, as paredes, as portas, as velas e as notas do Mestre.</li>
 				</ul>
 				<h2>Tabelas</h2>
 				<p>${L(tabelaObjetos)} (a lista dos 100 objetos) e ${L(tabelaGarbin)}.</p>`, 100),
