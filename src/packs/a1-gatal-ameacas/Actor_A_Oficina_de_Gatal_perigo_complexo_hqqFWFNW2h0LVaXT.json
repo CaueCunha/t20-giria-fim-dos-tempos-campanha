@@ -16,10 +16,11 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "44e6ac0c",
+      "assinatura": "58e97a0c",
       "assinaturas": [
         "048d20b5",
-        "44e6ac0c"
+        "44e6ac0c",
+        "58e97a0c"
       ]
     }
   },
@@ -1076,7 +1077,7 @@
       },
       "system": {
         "description": {
-          "value": "<p>Uma hora de trabalho. Perícias: intu ou conh (ou outra que o Mestre aceite).</p><p>O presente do amigo escolhido conta como combinando com ele (+5 na entrega). Passar por 5 ou mais: o Mestre recebe a dica de qual deus o amigo lembra, para dar uma pista.</p>",
+          "value": "<p>Uma hora de trabalho. Perícias: intu ou conh (ou outra que o Mestre aceite).</p><p>O Mestre recebe o gabarito do amigo escolhido (objetos de que ele gosta e de que não gosta) e dá dicas ao jogador. O presente combina (+5 na entrega) se usar 2 ou mais objetos do gabarito. Passar por 5 ou mais: o Mestre também recebe qual deus o amigo lembra, para dar uma pista.</p>",
           "unidentified": ""
         },
         "tipo": "ability",
