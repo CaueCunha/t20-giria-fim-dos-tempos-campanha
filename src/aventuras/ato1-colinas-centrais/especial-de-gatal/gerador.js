@@ -339,32 +339,26 @@
 		role: "gnoll",
 		bio: p("Os gnolls que destruíram a oficina e espancaram Garbin. A neve já apagou as pegadas e eles estão muito longe: a aventura não é sobre eles. Só servem para a contingência <b>Sem Espírito Gatalino</b> (uma perseguição em que o grupo nunca os alcança).")
 	});
-	atores.perigo = await criarNPC({
+	// Perigo complexo como ator do tipo nativo do sistema (hazard: Objetivo, Efeito e Ações).
+	atores.perigo = await Actor.create({
 		name: "A Oficina de Gatal (perigo complexo)",
-		tokenName: "Oficina de Gatal",
-		role: "perigoOficina",
-		link: true,
-		disposition: 0,
-		img: "icons/svg/item-bag.svg",
-		nd: 3,
-		cd: 15,
-		tipo: "esp",
-		papel: "special",
-		atr: { for: 0, des: 0, con: 0, int: 0, sab: 0, car: 0 },
-		pv: 1,
-		def: 10,
-		recursos: { primary: { label: "Hora da noite (de 5)", value: 0, max: 5 } },
-		bio: p("<b>Perigo complexo (adaptação: o livro não traz um).</b> A fabricação dos presentes como cena de pressão contra o relógio, das 19h à meia-noite.",
-			"<b>Objetivo:</b> ter os <b>seis presentes prontos</b> antes da meia-noite.",
-			"<b>Efeito:</b> são <b>5 rodadas</b>, cada uma <b>uma hora</b>. Em cada hora, cada personagem faz <b>uma ação</b>. Fabricar ocupa 1 hora, mais 1 por objeto além do terceiro (quem fabrica fica ocupado nas horas seguintes). No início de cada hora, role na tabela <i>Contratempos da Oficina</i> (1d6). À meia-noite, os amigos batem à porta: amigo sem presente pronto fica sem presente (não é agradado).",
-			"As regras de fabricação, ajuda e entrega são as do livro. Use as macros <i>Gatal · A Oficina (perigo complexo)</i> para as horas, os contratempos e as ações novas, e <i>Gatal · Oficina de Gatal</i> para fabricar, ajudar e entregar."),
-		items: [
-			poder("Contratempos da Oficina (início de cada hora)", "icons/svg/hazard.svg",
-				`<p>Role 1d6 no início de cada hora:</p><ol>${CONTRATEMPOS.map(([, n, t]) => `<li><b>${n}.</b> ${t}</li>`).join("")}</ol>`, { exec: "passive" }),
-			poder("Fabricar (CD 25, +2 por objeto extra)", "icons/svg/item-bag.svg",
-				p("Regras do livro: mínimo 3 objetos da lista; 1 hora +1 por objeto além do terceiro; perícia que faça sentido. A primeira falha não estraga nada, a segunda estraga um objeto aleatório, falhar por 5 ou mais estraga todos. <b>Ajudar</b>: CD 10, +1 e +1 a cada 10 acima; cada hora extra no mesmo presente dá outro teste de ajuda."), { exec: "passive" }),
-			...Object.values(ACOES_PERIGO).map(([n, per, cd, t]) => poder(`${n} (CD ${cd})`, "icons/svg/upgrade.svg", p(`Uma hora de trabalho. Perícias: ${per.join(" ou ")} (ou outra que o Mestre aceite).`, t), { exec: "passive" }))
-		]
+		type: "hazard",
+		img: "icons/svg/hazard.svg",
+		folder: pasta.Actor,
+		flags: FLAGS("perigoOficina"),
+		prototypeToken: { name: "Oficina de Gatal", actorLink: true, disposition: 0, texture: { src: "icons/svg/hazard.svg" } },
+		system: {
+			attributes: { nd: "3" },
+			detalhes: {
+				goal: p("Ter os <b>seis presentes prontos</b> antes da meia-noite."),
+				effects: p("<i>Adaptação nossa: o livro não traz um perigo complexo nesta aventura.</i> O perigo dura <b>5 rodadas</b>, e cada rodada é <b>uma hora</b> (19h às 24h). Em cada hora, cada personagem faz <b>uma ação</b>. Fabricar ocupa 1 hora, mais 1 por objeto além do terceiro (quem fabrica fica ocupado nas horas seguintes).",
+					"<b>Objetos à vista:</b> no começo da noite, só uma parte da oficina está à vista (padrão: 1 objeto do gabarito de cada amigo e mais 6 sorteados). O resto está soterrado e só vira presente depois de <i>Vasculhar os escombros</i>.",
+					"À meia-noite os amigos batem à porta: amigo sem presente pronto fica sem presente. Os presentes prontos vão para a entrega (fabricação + entrega precisam somar 80).") +
+					`<p>No início de cada hora, role 1d6 (tabela <i>Contratempos da Oficina</i>):</p><ol>${CONTRATEMPOS.map(([, n, t]) => `<li><b>${n}.</b> ${t}</li>`).join("")}</ol>` +
+					p("Use as macros <i>Gatal · A Oficina (perigo complexo)</i> para as horas, os contratempos e as ações de apoio, e <i>Gatal · Oficina de Gatal</i> para fabricar, ajudar e entregar."),
+				actions: `<ul><li><b>Fabricar (CD 25, +2 por objeto além do terceiro).</b> Regras do livro: mínimo 3 objetos à vista; perícia que faça sentido (veja o gabarito). A primeira falha não estraga nada, a segunda estraga um objeto aleatório, falhar por 5 ou mais estraga todos.</li><li><b>Ajudar (CD 10).</b> +1 e mais +1 a cada 10 acima; cada hora extra no mesmo presente dá outro teste de ajuda, inclusive a si mesmo.</li>${Object.values(ACOES_PERIGO).map(([n, per, cd, t]) => `<li><b>${n} (${per.map((k) => ({ perc: "Percepção", inve: "Investigação", ofic: "Ofício", intu: "Intuição", conh: "Conhecimento", atua: "Atuação", atle: "Atletismo", dipl: "Diplomacia" })[k] ?? k).join(" ou ")} CD ${cd}).</b> ${t}</li>`).join("")}</ul>`
+			}
+		}
 	});
 	for (const [k, a] of Object.entries(AMIGOS)) {
 		atores[k] = await criarNPC({
@@ -663,7 +657,6 @@
 		pg.sumidos ??= [];
 		pg.frio ??= [];
 		pg.conselho ??= [];
-		const ator = game.actors.find((a) => a.getFlag("world", "fdtRole") === "perigoOficina");
 		const relogio = (h) => (h >= 5 ? "meia-noite" : `${19 + h}h`);
 		const prontos = Object.keys(D.amigos).filter((k) => est.presentes[k]?.valor).length;
 		const opAmigo = Object.entries(D.amigos).map(([k, a]) => `<option value="${k}">${a.nome}${est.presentes[k]?.valor ? " · pronto" : ""}${est.presentes[k]?.combina ? " · combina" : ""}${est.presentes[k]?.embrulho ? " · embrulhado" : ""}</option>`).join("");
@@ -703,12 +696,10 @@
 		const nomeObj = (n) => `${n}. ${D.objetos[n - 1]}`;
 		const salvar = async () => {
 			await game.user.setFlag("world", ESTADO, est);
-			if (ator) await ator.update({ "system.resources.primary.value": Math.min(pg.hora, 5) });
 		};
 		if (res.acao === "zerar") {
 			est.perigo = {};
 			await game.user.setFlag("world", ESTADO, est);
-			if (ator) await ator.update({ "system.resources.primary.value": 0 });
 			return ui.notifications.info("Perigo da Oficina recomeçado: 19h, nenhum contratempo. Presentes e objetos ficam como estão (zere a noite inteira na Oficina de Gatal).");
 		}
 		if (res.acao === "estado") {
