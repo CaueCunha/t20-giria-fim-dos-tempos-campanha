@@ -1,7 +1,7 @@
 {
   "name": "Garbin, o Mascate (Fada Madrinha)",
   "type": "npc",
-  "img": "systems/tormenta20/icons/racas/humano.webp",
+  "img": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/retratos/garbin.webp",
   "folder": null,
   "flags": {
     "world": {
@@ -16,9 +16,10 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "9c3a2961",
+      "assinatura": "d333a4f3",
       "assinaturas": [
-        "9c3a2961"
+        "9c3a2961",
+        "d333a4f3"
       ]
     }
   },
@@ -34,7 +35,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "systems/tormenta20/icons/racas/humano.webp"
+      "src": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/tokens/garbin.webp"
     },
     "sight": {
       "enabled": true

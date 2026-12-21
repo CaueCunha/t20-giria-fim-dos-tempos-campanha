@@ -321,7 +321,8 @@
 		role: "garbin",
 		link: true,
 		disposition: 1,
-		img: `${T20I}/racas/humano.webp`,
+		img: `${ARTE}/retratos/garbin.webp`,
+		token: `${ARTE}/tokens/garbin.webp`,
 		nd: "1/4",
 		cd: 10,
 		tipo: "esp",
@@ -758,11 +759,14 @@
 		const ESTADO = "fdtGatal";
 		const i = game.user.getFlag("world", `${ESTADO}.garbin`) ?? 0;
 		const [raca, txt] = D.garbin[i % D.garbin.length];
-		const img = `systems/tormenta20/icons/racas/${raca}.webp`;
+		// Humano é a arte própria do Garbin (retrato e token com frame); as outras raças usam os ícones do sistema.
+		const humano = raca === "humano" && D.retrato;
+		const img = humano ? D.retrato : `systems/tormenta20/icons/racas/${raca}.webp`;
+		const tok = humano ? D.token : img;
 		const ator = game.actors.find((a) => a.getFlag("world", "fdtRole") === "garbin");
-		if (ator) await ator.update({ img, "prototypeToken.texture.src": img });
+		if (ator) await ator.update({ img, "prototypeToken.texture.src": tok });
 		const tks = canvas.tokens.placeables.filter((t) => t.actor?.getFlag("world", "fdtRole") === "garbin");
-		if (tks.length) await canvas.scene.updateEmbeddedDocuments("Token", tks.map((t) => ({ _id: t.id, "texture.src": img })));
+		if (tks.length) await canvas.scene.updateEmbeddedDocuments("Token", tks.map((t) => ({ _id: t.id, "texture.src": tok })));
 		await game.user.setFlag("world", `${ESTADO}.garbin`, i + 1);
 		ChatMessage.create({ content: `<p>Vocês olham de novo para Garbin. Engraçado... agora Garbin é <b>${txt}</b>. Ninguém parece achar isso estranho, muito menos ele mesmo.</p>` });
 	}
@@ -952,7 +956,7 @@
 	});
 	const macros = await Macro.createDocuments([
 		macro("Gatal · Oficina de Gatal", "icons/svg/item-bag.svg", macroOficina, { amigos: AMIGOS, objetos: OBJETOS, pericias: PERICIAS, nomesPresentes: NOMES_PRESENTES }),
-		macro("Gatal · Garbin Muda de Novo", `${T20I}/racas/hynne.webp`, macroGarbin, { garbin: GARBIN }),
+		macro("Gatal · Garbin Muda de Novo", `${T20I}/racas/hynne.webp`, macroGarbin, { garbin: GARBIN, retrato: `${ARTE}/retratos/garbin.webp`, token: `${ARTE}/tokens/garbin.webp` }),
 		macro("Gatal · Perseguição aos Gnolls", `${T20I}/ameacas/gnoll.png`, macroPerseguicao, { amigos: AMIGOS, objetos: OBJETOS }),
 		macro("Gatal · Usar Presente de Gatal", `${T20I}/itens/gerais/flauta-mistica.webp`, macroUsar),
 		macro("Gatal · Montar cenas dos mapas", "icons/svg/house.svg", macroCenas)
