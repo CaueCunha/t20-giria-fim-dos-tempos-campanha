@@ -1,7 +1,7 @@
 {
   "name": "A Oficina de Gatal (perigo complexo)",
   "type": "hazard",
-  "img": "icons/svg/hazard.svg",
+  "img": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/oficina-perigo.webp",
   "folder": null,
   "flags": {
     "world": {
@@ -199,7 +199,7 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "f99b242e",
+      "assinatura": "ab65591c",
       "assinaturas": [
         "048d20b5",
         "44e6ac0c",
@@ -207,7 +207,8 @@
         "e2c3b6cb",
         "d9bed974",
         "2235f312",
-        "f99b242e"
+        "f99b242e",
+        "ab65591c"
       ]
     }
   },
@@ -216,7 +217,7 @@
     "actorLink": true,
     "disposition": 0,
     "texture": {
-      "src": "icons/svg/hazard.svg"
+      "src": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/oficina-perigo.webp"
     }
   },
   "system": {

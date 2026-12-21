@@ -1,6 +1,6 @@
 {
   "name": "Contratempos da Oficina",
-  "img": "icons/svg/hazard.svg",
+  "img": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/oficina-contratempos.webp",
   "folder": null,
   "flags": {
     "world": {
@@ -15,9 +15,10 @@
         "ato1-tabelas",
         "tabelas"
       ],
-      "assinatura": "968ae847",
+      "assinatura": "d517a3c7",
       "assinaturas": [
-        "968ae847"
+        "968ae847",
+        "d517a3c7"
       ]
     }
   },

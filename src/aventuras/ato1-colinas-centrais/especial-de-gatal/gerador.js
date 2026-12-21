@@ -31,6 +31,7 @@
 	if (!game.user.isGM) return ui.notifications.error("Só o Mestre pode rodar este gerador.");
 
 	const TAG = "a1gatal";
+	const ARTE = "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal";
 	const FLAGS = (role) => ({ world: role ? { fdt: TAG, fdtRole: role } : { fdt: TAG } });
 	const T20I = "systems/tormenta20/icons";
 
@@ -356,7 +357,7 @@
 	atores.perigo = await Actor.create({
 		name: "A Oficina de Gatal (perigo complexo)",
 		type: "hazard",
-		img: "icons/svg/hazard.svg",
+		img: `${ARTE}/oficina-perigo.webp`,
 		folder: pasta.Actor,
 		flags: {
 			...FLAGS("perigoOficina"),
@@ -376,7 +377,7 @@
 				}
 			}
 		},
-		prototypeToken: { name: "Oficina de Gatal", actorLink: true, disposition: 0, texture: { src: "icons/svg/hazard.svg" } },
+		prototypeToken: { name: "Oficina de Gatal", actorLink: true, disposition: 0, texture: { src: `${ARTE}/oficina-perigo.webp` } },
 		system: {
 			attributes: { nd: "3" },
 			detalhes: {
@@ -469,7 +470,7 @@
 	});
 	const tabelaContratempos = await RollTable.create({
 		name: "Contratempos da Oficina",
-		img: "icons/svg/hazard.svg",
+		img: `${ARTE}/oficina-contratempos.webp`,
 		folder: pasta.RollTable,
 		flags: FLAGS("contratemposGatal"),
 		formula: "1d6",
@@ -937,7 +938,7 @@
 	});
 	const macros = await Macro.createDocuments([
 		macro("Gatal · Oficina de Gatal", "icons/svg/item-bag.svg", macroOficina, { amigos: AMIGOS, objetos: OBJETOS, pericias: PERICIAS, nomesPresentes: NOMES_PRESENTES }),
-		macro("Gatal · A Oficina (perigo complexo)", "icons/svg/hazard.svg", macroPerigo, { amigos: AMIGOS, objetos: OBJETOS, pericias: PERICIAS, contratempos: CONTRATEMPOS, acoes: ACOES_PERIGO }),
+		macro("Gatal · A Oficina (perigo complexo)", `${ARTE}/oficina-macro.webp`, macroPerigo, { amigos: AMIGOS, objetos: OBJETOS, pericias: PERICIAS, contratempos: CONTRATEMPOS, acoes: ACOES_PERIGO }),
 		macro("Gatal · Garbin Muda de Novo", `${T20I}/racas/hynne.webp`, macroGarbin, { garbin: GARBIN }),
 		macro("Gatal · Perseguição aos Gnolls", `${T20I}/ameacas/gnoll.png`, macroPerseguicao, { amigos: AMIGOS, objetos: OBJETOS }),
 		macro("Gatal · Usar Presente de Gatal", `${T20I}/itens/gerais/flauta-mistica.webp`, macroUsar)
