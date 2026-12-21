@@ -1,0 +1,209 @@
+{
+  "name": "Contratempos da Oficina",
+  "img": "icons/svg/hazard.svg",
+  "folder": null,
+  "flags": {
+    "world": {
+      "fdt": "a1gatal",
+      "fdtRole": "contratemposGatal"
+    },
+    "giriarpg-fim-dos-tempos": {
+      "ato": "ato1",
+      "aventura": "a1-especial-de-gatal",
+      "pasta": "0fL2YH8HtFMjLueG",
+      "antigos": [
+        "ato1-tabelas",
+        "tabelas"
+      ],
+      "assinatura": "968ae847",
+      "assinaturas": [
+        "968ae847"
+      ]
+    }
+  },
+  "formula": "1d6",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "Perigo complexo A Oficina de Gatal: role no início de cada hora (19h, 20h, 21h, 22h e 23h).",
+  "_id": "Eu8hAeywPg0ANjzs",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.366",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.4",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "results": [
+    {
+      "type": "text",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "name": "Nevasca pela janela quebrada",
+      "description": "O vento gelado entra pela janela que os gnolls quebraram e apaga a lareira. Cada personagem faz <b>Fortitude CD 15</b>; quem falhar sofre <b>–2 nos testes desta hora</b>. A ação <i>Tapar a janela</i> resolve de vez (o contratempo não volta).",
+      "_id": "CAISzGeuDLIWkcWd",
+      "img": null,
+      "documentUuid": null,
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.366",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!tables.results!Eu8hAeywPg0ANjzs.CAISzGeuDLIWkcWd"
+    },
+    {
+      "type": "text",
+      "range": [
+        2,
+        2
+      ],
+      "weight": 1,
+      "name": "Ferramenta quebrada",
+      "description": "A ferramenta que alguém ia usar estava rachada pelos gnolls e se parte. Um personagem aleatório sofre <b>–5 para fabricar nesta hora</b>, a menos que use as próprias ferramentas (o livro permite) ou alguém faça <i>Consertar a ferramenta</i>.",
+      "_id": "i3bwY6V7pdNeAfBl",
+      "img": null,
+      "documentUuid": null,
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.366",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!tables.results!Eu8hAeywPg0ANjzs.i3bwY6V7pdNeAfBl"
+    },
+    {
+      "type": "text",
+      "range": [
+        3,
+        3
+      ],
+      "weight": 1,
+      "name": "Sumiu no meio da bagunça",
+      "description": "Um objeto ainda disponível (sorteado) rola para baixo dos escombros. Fica <b>indisponível</b> até alguém <i>Vasculhar os escombros</i>.",
+      "_id": "o3Q96vfGIOKCupAh",
+      "img": null,
+      "documentUuid": null,
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.366",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!tables.results!Eu8hAeywPg0ANjzs.o3Q96vfGIOKCupAh"
+    },
+    {
+      "type": "text",
+      "range": [
+        4,
+        4
+      ],
+      "weight": 1,
+      "name": "Garbin muda de novo",
+      "description": "Garbin se ergue num cotovelo para dar um palpite... e agora é de outra raça (use <i>Garbin Muda de Novo</i>). Quem fizer <i>Ouvir Garbin</i> nesta hora recebe o conselho.",
+      "_id": "CGe4YHHTpS5yMTcY",
+      "img": null,
+      "documentUuid": null,
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.366",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!tables.results!Eu8hAeywPg0ANjzs.CGe4YHHTpS5yMTcY"
+    },
+    {
+      "type": "text",
+      "range": [
+        5,
+        5
+      ],
+      "weight": 1,
+      "name": "A neve cai em silêncio",
+      "description": "Nada atrapalha. A lareira estala, o vinho quente de Garbin perfuma a oficina.",
+      "_id": "Fq8yejXAsFsTJ9AP",
+      "img": null,
+      "documentUuid": null,
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.366",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!tables.results!Eu8hAeywPg0ANjzs.Fq8yejXAsFsTJ9AP"
+    },
+    {
+      "type": "text",
+      "range": [
+        6,
+        6
+      ],
+      "weight": 1,
+      "name": "Espírito gatalino",
+      "description": "Alguém começa a cantarolar uma canção de Gatal e o clima contagia: <b>+2 em todos os testes desta hora</b>.",
+      "_id": "rjq1xxjuzZjxreyC",
+      "img": null,
+      "documentUuid": null,
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.366",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!tables.results!Eu8hAeywPg0ANjzs.rjq1xxjuzZjxreyC"
+    }
+  ],
+  "_key": "!tables!Eu8hAeywPg0ANjzs"
+}
