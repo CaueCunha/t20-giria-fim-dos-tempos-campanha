@@ -1,7 +1,7 @@
 {
   "name": "Halinn, o Silvestre",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/retratos/halinn.webp",
   "folder": null,
   "flags": {
     "world": {
@@ -16,9 +16,10 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "2fd1f1c9",
+      "assinatura": "f0f1a087",
       "assinaturas": [
-        "2fd1f1c9"
+        "2fd1f1c9",
+        "f0f1a087"
       ]
     }
   },
@@ -34,7 +35,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg"
+      "src": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/tokens/halinn.webp"
     },
     "sight": {
       "enabled": true

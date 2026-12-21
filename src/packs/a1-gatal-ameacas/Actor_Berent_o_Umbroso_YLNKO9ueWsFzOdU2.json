@@ -1,7 +1,7 @@
 {
   "name": "Berent, o Umbroso",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/retratos/berent.webp",
   "folder": null,
   "flags": {
     "world": {
@@ -16,9 +16,10 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "6093432c",
+      "assinatura": "e251d8c6",
       "assinaturas": [
-        "6093432c"
+        "6093432c",
+        "e251d8c6"
       ]
     }
   },
@@ -34,7 +35,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg"
+      "src": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/tokens/berent.webp"
     },
     "sight": {
       "enabled": true

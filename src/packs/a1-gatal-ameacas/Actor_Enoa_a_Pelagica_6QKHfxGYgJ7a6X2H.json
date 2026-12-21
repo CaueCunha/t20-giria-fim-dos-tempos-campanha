@@ -1,7 +1,7 @@
 {
   "name": "Enoa, a Pelágica",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/retratos/enoa.webp",
   "folder": null,
   "flags": {
     "world": {
@@ -16,9 +16,10 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "b66603d3",
+      "assinatura": "9fe38bd1",
       "assinaturas": [
-        "b66603d3"
+        "b66603d3",
+        "9fe38bd1"
       ]
     }
   },
@@ -34,7 +35,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg"
+      "src": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/tokens/enoa.webp"
     },
     "sight": {
       "enabled": true
