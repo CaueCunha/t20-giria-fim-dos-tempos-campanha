@@ -16,9 +16,10 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "048d20b5",
+      "assinatura": "44e6ac0c",
       "assinaturas": [
-        "048d20b5"
+        "048d20b5",
+        "44e6ac0c"
       ]
     }
   },
@@ -1355,7 +1356,7 @@
       },
       "system": {
         "description": {
-          "value": "<p>Uma hora de trabalho. Perícias: dipl ou cura (ou outra que o Mestre aceite).</p><p>Garbin aconselha: +2 no próximo teste de fabricar de quem ouviu (vale a qualquer hora; Cura conta para quem cuida dele enquanto ele fala).</p>",
+          "value": "<p>Uma hora de trabalho. Perícias: dipl (ou outra que o Mestre aceite).</p><p>Garbin aconselha: +2 no próximo teste de fabricar de quem ouviu (vale a qualquer hora).</p>",
           "unidentified": ""
         },
         "tipo": "ability",

@@ -307,7 +307,7 @@
 		embrulhar: ["Embrulhar o presente", ["ofic", "atua"], 15, "Presente pronto do amigo escolhido ganha preparo especial (+5 na entrega)."],
 		janela: ["Tapar a janela", ["atle", "ofic"], 15, "Acaba com a nevasca: ninguém sofre –2 e o contratempo não volta."],
 		consertar: ["Consertar a ferramenta", ["ofic"], 15, "Tira o –5 da ferramenta quebrada nesta hora."],
-		ouvir: ["Ouvir Garbin", ["dipl", "cura"], 15, "Garbin aconselha: +2 no próximo teste de fabricar de quem ouviu (vale a qualquer hora; Cura conta para quem cuida dele enquanto ele fala)."]
+		ouvir: ["Ouvir Garbin", ["dipl"], 15, "Garbin aconselha: +2 no próximo teste de fabricar de quem ouviu (vale a qualquer hora)."]
 	};
 
 	/* ------------------------------------------------------------------ */
