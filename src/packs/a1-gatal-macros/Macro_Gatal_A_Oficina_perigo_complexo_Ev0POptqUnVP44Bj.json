@@ -1,7 +1,7 @@
 {
   "name": "Gatal · A Oficina (perigo complexo)",
   "type": "script",
-  "img": "icons/svg/hazard.svg",
+  "img": "modules/giriarpg-fim-dos-tempos/assets/arco1/especial-de-gatal/oficina-macro.webp",
   "folder": null,
   "flags": {
     "world": {
@@ -15,14 +15,15 @@
         "ato1-macros",
         "macros"
       ],
-      "assinatura": "94480596",
+      "assinatura": "f8803913",
       "assinaturas": [
         "398b882d",
         "9f3239f2",
         "8fe19424",
         "0c780510",
         "d3146fe3",
-        "94480596"
+        "94480596",
+        "f8803913"
       ]
     }
   },
