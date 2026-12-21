@@ -357,7 +357,7 @@
 	atores.perigo = await Actor.create({
 		name: "A Oficina de Gatal (perigo complexo)",
 		type: "hazard",
-		img: `${ARTE}/oficina-perigo.webp`,
+		img: `${ARTE}/oficina-contratempos.webp`,
 		folder: pasta.Actor,
 		flags: {
 			...FLAGS("perigoOficina"),
@@ -377,7 +377,7 @@
 				}
 			}
 		},
-		prototypeToken: { name: "Oficina de Gatal", actorLink: true, disposition: 0, texture: { src: `${ARTE}/oficina-perigo.webp` } },
+		prototypeToken: { name: "Oficina de Gatal", actorLink: true, disposition: 0, texture: { src: `${ARTE}/oficina-contratempos.webp` } },
 		system: {
 			attributes: { nd: "3" },
 			detalhes: {
@@ -938,7 +938,7 @@
 	});
 	const macros = await Macro.createDocuments([
 		macro("Gatal · Oficina de Gatal", "icons/svg/item-bag.svg", macroOficina, { amigos: AMIGOS, objetos: OBJETOS, pericias: PERICIAS, nomesPresentes: NOMES_PRESENTES }),
-		macro("Gatal · A Oficina (perigo complexo)", `${ARTE}/oficina-macro.webp`, macroPerigo, { amigos: AMIGOS, objetos: OBJETOS, pericias: PERICIAS, contratempos: CONTRATEMPOS, acoes: ACOES_PERIGO }),
+		macro("Gatal · A Oficina (perigo complexo)", `${ARTE}/oficina-contratempos.webp`, macroPerigo, { amigos: AMIGOS, objetos: OBJETOS, pericias: PERICIAS, contratempos: CONTRATEMPOS, acoes: ACOES_PERIGO }),
 		macro("Gatal · Garbin Muda de Novo", `${T20I}/racas/hynne.webp`, macroGarbin, { garbin: GARBIN }),
 		macro("Gatal · Perseguição aos Gnolls", `${T20I}/ameacas/gnoll.png`, macroPerseguicao, { amigos: AMIGOS, objetos: OBJETOS }),
 		macro("Gatal · Usar Presente de Gatal", `${T20I}/itens/gerais/flauta-mistica.webp`, macroUsar)
