@@ -346,8 +346,12 @@
 	const OFICIOS = ["Ofício: Artesão", "Ofício: Alfaiate", "Ofício: Alquimista", "Ofício: Armeiro", "Ofício: Cozinheiro", "Ofício: Engenhoqueiro"];
 	const ROTULO = { perc: "Percepção", inve: "Investigação", intu: "Intuição", conh: "Conhecimento", atua: "Atuação", atle: "Atletismo", dipl: "Diplomacia" };
 	const rotulos = (per) => per.flatMap((k) => (k === "ofic" ? OFICIOS : [ROTULO[k] ?? k]));
-	// Fabricar e Ajudar ficam na macro Oficina de Gatal (objetos, CD e entrega), que atualiza o contador do Monitor.
+	// O perigo inteiro roda no Monitor de perigos (escolha do Cauê, 21/12): Fabricar conta os sucessos.
 	const acoesHayd = [
+		{ nome: "Fabricar", pericias: OFICIOS, cd: 25, testeTexto: "Ofício CD 25",
+			texto: "Regra do livro. Cada sucesso é um presente pronto. A CD sobe +2 por objeto além do terceiro (mínimo de 3 objetos da lista O Que Sobrou na Oficina, com uma perícia que faça sentido com o presente; seja generoso). Leva 1 hora, mais 1 por objeto extra. A primeira falha não estraga nada, a segunda estraga um objeto aleatório, falhar por 5 ou mais estraga todos. Anote o resultado do teste: na entrega, fabricação + entrega precisam somar 80." },
+		{ nome: "Ajudar", pericias: OFICIOS, cd: 10, testeTexto: "Ofício CD 10",
+			texto: "Regra do livro: CD 10 dá +1 no Fabricar de outro, e mais +1 a cada 10 acima. Cada hora extra no mesmo presente dá outro teste de ajuda, inclusive a si mesmo. Não conta como sucesso do perigo." },
 		...Object.values(ACOES_PERIGO).map(([n, per, cd, t]) => ({ nome: n, pericias: rotulos(per), cd, testeTexto: `${per.map((k) => (k === "ofic" ? "Ofício" : ROTULO[k] ?? k)).join(" ou ")} CD ${cd}`, texto: t }))
 	].map((a) => ({ ...a, semTeste: false, sucessosExigidos: null, aumentoCd: null, contaDobro: false }));
 	const efeitoHayd = "No início de cada hora, role 1d6 na tabela Contratempos da Oficina.";
@@ -370,7 +374,7 @@
 					contadorFalhas: { valor: 0, meta: null },
 					efeitosRodada: [{ momento: "inicio", texto: efeitoHayd, formula: "", tipo: "" }],
 					danos: [],
-					notas: "Sucessos = presentes prontos (meta 6): quem marca é a macro Gatal · Oficina de Gatal, a cada presente pronto. Fabricar e ajudar são feitos lá, não aqui. Ações de apoio não contam como sucesso. Depois de um sucesso em Vasculhar, Salvar, Estudar ou Embrulhar, aplique o resultado na Oficina de Gatal. Contratempo: role a tabela Contratempos da Oficina no início de cada rodada."
+					notas: "Sucessos = presentes prontos (meta 6): só Fabricar conta; se o Monitor somar um sucesso de apoio (Ajudar, Vasculhar...), tire do contador. Contratempo: role a tabela Contratempos da Oficina no início de cada rodada. Modificadores da hora: nevasca –2 (quem falhou no Fortitude), ferramenta quebrada –5 (um personagem), espírito gatalino +2, conselho de Garbin +2 no próximo Fabricar. Anote o valor de cada presente para a entrega (precisa somar 80)."
 				}
 			}
 		},
@@ -384,7 +388,7 @@
 					"À meia-noite os amigos batem à porta: amigo sem presente pronto fica sem presente. Os presentes prontos vão para a entrega (fabricação + entrega precisam somar 80).",
 					efeitoHayd) +
 					`<ol>${CONTRATEMPOS.map(([, n, t]) => `<li><b>${n}.</b> ${t}</li>`).join("")}</ol>` +
-					p("<b>Fabricar (Ofício CD 25, +2 por objeto além do terceiro)</b> e <b>Ajudar (Ofício CD 10)</b>: pela macro <i>Gatal · Oficina de Gatal</i>, que controla os objetos e marca o sucesso no Monitor. As rodadas, os contratempos e as ações de apoio ficam no Monitor de perigos do T20 Hayd GMTools; o resultado de cada apoio é aplicado na Oficina de Gatal."),
+					p("Tudo roda no <b>Monitor de perigos</b> do T20 Hayd GMTools: as 5 rodadas, Fabricar (o único que conta sucesso), Ajudar e as ações de apoio. A macro <i>Gatal · Oficina de Gatal</i> é opcional: só controla a lista de objetos e a entrega, se você quiser."),
 				actions: acoesHayd.map((a) => `<p><strong>${a.nome} (${a.testeTexto})</strong> ${a.texto}</p>`).join("")
 			}
 		}
@@ -1045,7 +1049,7 @@
 				</ul>
 				<p>Como sempre, os jogadores podem propor outras ações; julgue usando o objetivo e as ações acima como base. Seja generoso: o clima é de especial de fim de ano.</p>
 				<h3>Na mesa</h3>
-				<p><b>Na mesa:</b> o <b>Monitor de perigos</b> (T20 Hayd GMTools), aberto na ficha ${L(atores.perigo)}, conduz as rodadas e as ações de apoio. No início de cada rodada, role ${L(tabelaContratempos)}. ${linkMacro("Oficina de Gatal")} faz o resto:</p><ul><li>no começo da noite, <i>Começar a noite</i> deixa só parte dos objetos à vista;</li><li>fabricar e ajudar, com caixas para o frio, a ferramenta quebrada, o espírito gatalino e o conselho de Garbin; cada presente pronto vira um sucesso no Monitor;</li><li>depois de um sucesso no Monitor em Vasculhar, Salvar, Estudar ou Embrulhar, a ação de mesmo nome aplica o resultado (Vasculhar pede por quanto passou da CD);</li><li>o contratempo 3 tem a ação <i>Sumiu no meio da bagunça</i>;</li><li>a entrega soma sozinha o +5 do Embrulhar e o de "combina".</li></ul>`, 550),
+				<p><b>Na mesa:</b> tudo roda no <b>Monitor de perigos</b> (T20 Hayd GMTools), aberto na ficha ${L(atores.perigo)}: as 5 rodadas, Fabricar (cada sucesso é um presente pronto), Ajudar e as ações de apoio. No início de cada rodada, role ${L(tabelaContratempos)} e aplique os modificadores da hora no teste. Anote o resultado de cada Fabricar e os presentes embrulhados ou que combinam, para a entrega.</p><p style="font-size:0.85em">Opcional: ${linkMacro("Oficina de Gatal")} controla a lista de objetos (usados, estragados, soterrados) e faz a entrega com os bônus.</p>`, 550),
 			pagina("Então É Gatal", `
 				<p>Os seis amigos chegam ao mesmo tempo, à meia-noite. São deuses do Panteão; interprete como mortais extremamente excêntricos, sem raça definida, com roupas, maneirismos e postura muito parecidos com a representação normal do deus, mas não idênticos.</p>
 				<table><tr><th>Amigo</th><th>Na verdade</th><th>Retribui com</th></tr>
