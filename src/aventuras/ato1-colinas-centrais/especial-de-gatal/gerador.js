@@ -339,24 +339,55 @@
 		role: "gnoll",
 		bio: p("Os gnolls que destruíram a oficina e espancaram Garbin. A neve já apagou as pegadas e eles estão muito longe: a aventura não é sobre eles. Só servem para a contingência <b>Sem Espírito Gatalino</b> (uma perseguição em que o grupo nunca os alcança).")
 	});
-	// Perigo complexo como ator do tipo nativo do sistema (hazard: Objetivo, Efeito e Ações).
+	// Perigo complexo como ator do tipo nativo do sistema (hazard: Objetivo, Efeito e Ações), no formato que o
+	// importador/monitor de perigos do T20 Hayd GMTools lê: ações "Nome (Perícia ou Perícia CD 20) texto" e o
+	// estado do monitor pronto em flags["t20-hayd-gmtools"].perigo.
+	const OFICIOS = ["Ofício: Artesão", "Ofício: Alfaiate", "Ofício: Alquimista", "Ofício: Armeiro", "Ofício: Cozinheiro", "Ofício: Engenhoqueiro"];
+	const ROTULO = { perc: "Percepção", inve: "Investigação", intu: "Intuição", conh: "Conhecimento", atua: "Atuação", atle: "Atletismo", dipl: "Diplomacia" };
+	const rotulos = (per) => per.flatMap((k) => (k === "ofic" ? OFICIOS : [ROTULO[k] ?? k]));
+	const acoesHayd = [
+		{ nome: "Fabricar", pericias: OFICIOS, cd: 25, testeTexto: "Ofício CD 25",
+			texto: "Regra do livro. A CD sobe +2 por objeto além do terceiro. Mínimo de 3 objetos à vista; perícia que faça sentido com o presente (veja o gabarito; seja generoso). Leva 1 hora, mais 1 por objeto extra. A primeira falha não estraga nada, a segunda estraga um objeto aleatório, falhar por 5 ou mais estraga todos. Cada sucesso é um presente pronto." },
+		{ nome: "Ajudar", pericias: OFICIOS, cd: 10, testeTexto: "Ofício CD 10",
+			texto: "Regra do livro: +1 e mais +1 a cada 10 acima. Cada hora extra no mesmo presente dá outro teste de ajuda, inclusive a si mesmo." },
+		...Object.values(ACOES_PERIGO).map(([n, per, cd, t]) => ({ nome: n, pericias: rotulos(per), cd, testeTexto: `${per.map((k) => (k === "ofic" ? "Ofício" : ROTULO[k] ?? k)).join(" ou ")} CD ${cd}`, texto: t }))
+	].map((a) => ({ ...a, semTeste: false, sucessosExigidos: null, aumentoCd: null, contaDobro: false }));
+	const efeitoHayd = "No início de cada hora, role 1d6 na tabela Contratempos da Oficina.";
 	atores.perigo = await Actor.create({
 		name: "A Oficina de Gatal (perigo complexo)",
 		type: "hazard",
 		img: "icons/svg/hazard.svg",
 		folder: pasta.Actor,
-		flags: FLAGS("perigoOficina"),
+		flags: {
+			...FLAGS("perigoOficina"),
+			"t20-hayd-gmtools": {
+				perigo: {
+					estrutura: { rodadas: 5, acoes: acoesHayd },
+					rodada: 1,
+					participantes: [],
+					declaracoes: [],
+					historico: [],
+					maxRodadas: 5,
+					contador: { valor: 0, meta: 6 },
+					contadorFalhas: { valor: 0, meta: null },
+					efeitosRodada: [{ momento: "inicio", texto: efeitoHayd, formula: "", tipo: "" }],
+					danos: [],
+					notas: "Sucessos = presentes prontos (meta 6). Ações de apoio não contam como sucesso: tire do contador. Contratempos: tabela Contratempos da Oficina ou macro Gatal · A Oficina (perigo complexo)."
+				}
+			}
+		},
 		prototypeToken: { name: "Oficina de Gatal", actorLink: true, disposition: 0, texture: { src: "icons/svg/hazard.svg" } },
 		system: {
 			attributes: { nd: "3" },
 			detalhes: {
-				goal: p("Ter os <b>seis presentes prontos</b> antes da meia-noite."),
-				effects: p("<i>Adaptação nossa: o livro não traz um perigo complexo nesta aventura.</i> O perigo dura <b>5 rodadas</b>, e cada rodada é <b>uma hora</b> (19h às 24h). Em cada hora, cada personagem faz <b>uma ação</b>. Fabricar ocupa 1 hora, mais 1 por objeto além do terceiro (quem fabrica fica ocupado nas horas seguintes).",
+				goal: p("Acumular 6 sucessos em Fabricar: ter os <b>seis presentes prontos</b> antes da meia-noite. O perigo dura 5 rodadas (uma hora cada, das 19h à meia-noite)."),
+				effects: p("<i>Adaptação nossa: o livro não traz um perigo complexo nesta aventura.</i> Cada rodada é <b>uma hora</b>. Em cada hora, cada personagem faz <b>uma ação</b>. Fabricar ocupa 1 hora, mais 1 por objeto além do terceiro (quem fabrica fica ocupado nas horas seguintes).",
 					"<b>Objetos à vista:</b> no começo da noite, só uma parte da oficina está à vista (padrão: 1 objeto do gabarito de cada amigo e mais 6 sorteados). O resto está soterrado e só vira presente depois de <i>Vasculhar os escombros</i>.",
-					"À meia-noite os amigos batem à porta: amigo sem presente pronto fica sem presente. Os presentes prontos vão para a entrega (fabricação + entrega precisam somar 80).") +
-					`<p>No início de cada hora, role 1d6 (tabela <i>Contratempos da Oficina</i>):</p><ol>${CONTRATEMPOS.map(([, n, t]) => `<li><b>${n}.</b> ${t}</li>`).join("")}</ol>` +
-					p("Use as macros <i>Gatal · A Oficina (perigo complexo)</i> para as horas, os contratempos e as ações de apoio, e <i>Gatal · Oficina de Gatal</i> para fabricar, ajudar e entregar."),
-				actions: `<ul><li><b>Fabricar (CD 25, +2 por objeto além do terceiro).</b> Regras do livro: mínimo 3 objetos à vista; perícia que faça sentido (veja o gabarito). A primeira falha não estraga nada, a segunda estraga um objeto aleatório, falhar por 5 ou mais estraga todos.</li><li><b>Ajudar (CD 10).</b> +1 e mais +1 a cada 10 acima; cada hora extra no mesmo presente dá outro teste de ajuda, inclusive a si mesmo.</li>${Object.values(ACOES_PERIGO).map(([n, per, cd, t]) => `<li><b>${n} (${per.map((k) => ({ perc: "Percepção", inve: "Investigação", ofic: "Ofício", intu: "Intuição", conh: "Conhecimento", atua: "Atuação", atle: "Atletismo", dipl: "Diplomacia" })[k] ?? k).join(" ou ")} CD ${cd}).</b> ${t}</li>`).join("")}</ul>`
+					"À meia-noite os amigos batem à porta: amigo sem presente pronto fica sem presente. Os presentes prontos vão para a entrega (fabricação + entrega precisam somar 80).",
+					efeitoHayd) +
+					`<ol>${CONTRATEMPOS.map(([, n, t]) => `<li><b>${n}.</b> ${t}</li>`).join("")}</ol>` +
+					p("Macros: <i>Gatal · A Oficina (perigo complexo)</i> para as horas, os contratempos e as ações de apoio; <i>Gatal · Oficina de Gatal</i> para fabricar, ajudar e entregar. Com o T20 Hayd GMTools, a ficha já abre no Monitor de perigos."),
+				actions: acoesHayd.map((a) => `<p><strong>${a.nome} (${a.testeTexto})</strong> ${a.texto}</p>`).join("")
 			}
 		}
 	});

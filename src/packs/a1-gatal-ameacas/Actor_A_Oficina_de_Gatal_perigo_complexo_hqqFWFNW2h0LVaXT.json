@@ -8,6 +8,189 @@
       "fdt": "a1gatal",
       "fdtRole": "perigoOficina"
     },
+    "t20-hayd-gmtools": {
+      "perigo": {
+        "estrutura": {
+          "rodadas": 5,
+          "acoes": [
+            {
+              "nome": "Fabricar",
+              "pericias": [
+                "Ofício: Artesão",
+                "Ofício: Alfaiate",
+                "Ofício: Alquimista",
+                "Ofício: Armeiro",
+                "Ofício: Cozinheiro",
+                "Ofício: Engenhoqueiro"
+              ],
+              "cd": 25,
+              "testeTexto": "Ofício CD 25",
+              "texto": "Regra do livro. A CD sobe +2 por objeto além do terceiro. Mínimo de 3 objetos à vista; perícia que faça sentido com o presente (veja o gabarito; seja generoso). Leva 1 hora, mais 1 por objeto extra. A primeira falha não estraga nada, a segunda estraga um objeto aleatório, falhar por 5 ou mais estraga todos. Cada sucesso é um presente pronto.",
+              "semTeste": false,
+              "sucessosExigidos": null,
+              "aumentoCd": null,
+              "contaDobro": false
+            },
+            {
+              "nome": "Ajudar",
+              "pericias": [
+                "Ofício: Artesão",
+                "Ofício: Alfaiate",
+                "Ofício: Alquimista",
+                "Ofício: Armeiro",
+                "Ofício: Cozinheiro",
+                "Ofício: Engenhoqueiro"
+              ],
+              "cd": 10,
+              "testeTexto": "Ofício CD 10",
+              "texto": "Regra do livro: +1 e mais +1 a cada 10 acima. Cada hora extra no mesmo presente dá outro teste de ajuda, inclusive a si mesmo.",
+              "semTeste": false,
+              "sucessosExigidos": null,
+              "aumentoCd": null,
+              "contaDobro": false
+            },
+            {
+              "nome": "Vasculhar os escombros",
+              "pericias": [
+                "Percepção",
+                "Investigação"
+              ],
+              "cd": 15,
+              "testeTexto": "Percepção ou Investigação CD 15",
+              "texto": "Tira dos escombros 3 objetos ainda soterrados (+1 a cada 5 acima da CD), que passam a estar à vista para fabricar, e devolve todos os objetos sumidos.",
+              "semTeste": false,
+              "sucessosExigidos": null,
+              "aumentoCd": null,
+              "contaDobro": false
+            },
+            {
+              "nome": "Salvar um objeto estragado",
+              "pericias": [
+                "Ofício: Artesão",
+                "Ofício: Alfaiate",
+                "Ofício: Alquimista",
+                "Ofício: Armeiro",
+                "Ofício: Cozinheiro",
+                "Ofício: Engenhoqueiro"
+              ],
+              "cd": 20,
+              "testeTexto": "Ofício CD 20",
+              "texto": "Um objeto estragado (número no campo Objeto) volta a ficar disponível.",
+              "semTeste": false,
+              "sucessosExigidos": null,
+              "aumentoCd": null,
+              "contaDobro": false
+            },
+            {
+              "nome": "Estudar a lista de Garbin",
+              "pericias": [
+                "Intuição",
+                "Conhecimento"
+              ],
+              "cd": 20,
+              "testeTexto": "Intuição ou Conhecimento CD 20",
+              "texto": "O Mestre recebe o gabarito do amigo escolhido (objetos de que ele gosta e de que não gosta) e dá dicas ao jogador. O presente combina (+5 na entrega) se usar 2 ou mais objetos do gabarito. Passar por 5 ou mais: o Mestre também recebe qual deus o amigo lembra, para dar uma pista.",
+              "semTeste": false,
+              "sucessosExigidos": null,
+              "aumentoCd": null,
+              "contaDobro": false
+            },
+            {
+              "nome": "Embrulhar o presente",
+              "pericias": [
+                "Ofício: Artesão",
+                "Ofício: Alfaiate",
+                "Ofício: Alquimista",
+                "Ofício: Armeiro",
+                "Ofício: Cozinheiro",
+                "Ofício: Engenhoqueiro",
+                "Atuação"
+              ],
+              "cd": 15,
+              "testeTexto": "Ofício ou Atuação CD 15",
+              "texto": "Presente pronto do amigo escolhido ganha preparo especial (+5 na entrega).",
+              "semTeste": false,
+              "sucessosExigidos": null,
+              "aumentoCd": null,
+              "contaDobro": false
+            },
+            {
+              "nome": "Tapar a janela",
+              "pericias": [
+                "Atletismo",
+                "Ofício: Artesão",
+                "Ofício: Alfaiate",
+                "Ofício: Alquimista",
+                "Ofício: Armeiro",
+                "Ofício: Cozinheiro",
+                "Ofício: Engenhoqueiro"
+              ],
+              "cd": 15,
+              "testeTexto": "Atletismo ou Ofício CD 15",
+              "texto": "Acaba com a nevasca: ninguém sofre –2 e o contratempo não volta.",
+              "semTeste": false,
+              "sucessosExigidos": null,
+              "aumentoCd": null,
+              "contaDobro": false
+            },
+            {
+              "nome": "Consertar a ferramenta",
+              "pericias": [
+                "Ofício: Artesão",
+                "Ofício: Alfaiate",
+                "Ofício: Alquimista",
+                "Ofício: Armeiro",
+                "Ofício: Cozinheiro",
+                "Ofício: Engenhoqueiro"
+              ],
+              "cd": 15,
+              "testeTexto": "Ofício CD 15",
+              "texto": "Tira o –5 da ferramenta quebrada nesta hora.",
+              "semTeste": false,
+              "sucessosExigidos": null,
+              "aumentoCd": null,
+              "contaDobro": false
+            },
+            {
+              "nome": "Ouvir Garbin",
+              "pericias": [
+                "Diplomacia"
+              ],
+              "cd": 15,
+              "testeTexto": "Diplomacia CD 15",
+              "texto": "Garbin aconselha: +2 no próximo teste de fabricar de quem ouviu (vale a qualquer hora).",
+              "semTeste": false,
+              "sucessosExigidos": null,
+              "aumentoCd": null,
+              "contaDobro": false
+            }
+          ]
+        },
+        "rodada": 1,
+        "participantes": [],
+        "declaracoes": [],
+        "historico": [],
+        "maxRodadas": 5,
+        "contador": {
+          "valor": 0,
+          "meta": 6
+        },
+        "contadorFalhas": {
+          "valor": 0,
+          "meta": null
+        },
+        "efeitosRodada": [
+          {
+            "momento": "inicio",
+            "texto": "No início de cada hora, role 1d6 na tabela Contratempos da Oficina.",
+            "formula": "",
+            "tipo": ""
+          }
+        ],
+        "danos": [],
+        "notas": "Sucessos = presentes prontos (meta 6). Ações de apoio não contam como sucesso: tire do contador. Contratempos: tabela Contratempos da Oficina ou macro Gatal · A Oficina (perigo complexo)."
+      }
+    },
     "giriarpg-fim-dos-tempos": {
       "ato": "ato1",
       "aventura": "a1-especial-de-gatal",
@@ -16,13 +199,15 @@
         "ato1-ameacas",
         "ameacas"
       ],
-      "assinatura": "d9bed974",
+      "assinatura": "f99b242e",
       "assinaturas": [
         "048d20b5",
         "44e6ac0c",
         "58e97a0c",
         "e2c3b6cb",
-        "d9bed974"
+        "d9bed974",
+        "2235f312",
+        "f99b242e"
       ]
     }
   },
@@ -39,9 +224,9 @@
       "nd": "3"
     },
     "detalhes": {
-      "goal": "<p>Ter os <b>seis presentes prontos</b> antes da meia-noite.</p>",
-      "effects": "<p><i>Adaptação nossa: o livro não traz um perigo complexo nesta aventura.</i> O perigo dura <b>5 rodadas</b>, e cada rodada é <b>uma hora</b> (19h às 24h). Em cada hora, cada personagem faz <b>uma ação</b>. Fabricar ocupa 1 hora, mais 1 por objeto além do terceiro (quem fabrica fica ocupado nas horas seguintes).</p><p><b>Objetos à vista:</b> no começo da noite, só uma parte da oficina está à vista (padrão: 1 objeto do gabarito de cada amigo e mais 6 sorteados). O resto está soterrado e só vira presente depois de <i>Vasculhar os escombros</i>.</p><p>À meia-noite os amigos batem à porta: amigo sem presente pronto fica sem presente. Os presentes prontos vão para a entrega (fabricação + entrega precisam somar 80).</p><p>No início de cada hora, role 1d6 (tabela <i>Contratempos da Oficina</i>):</p><ol><li><b>Nevasca pela janela quebrada.</b> O vento gelado entra pela janela que os gnolls quebraram e apaga a lareira. Cada personagem faz <b>Fortitude CD 15</b>; quem falhar sofre <b>–2 nos testes desta hora</b>. A ação <i>Tapar a janela</i> resolve de vez (o contratempo não volta).</li><li><b>Ferramenta quebrada.</b> A ferramenta que alguém ia usar estava rachada pelos gnolls e se parte. Um personagem aleatório sofre <b>–5 para fabricar nesta hora</b>, a menos que use as próprias ferramentas (o livro permite) ou alguém faça <i>Consertar a ferramenta</i>.</li><li><b>Sumiu no meio da bagunça.</b> Um objeto ainda disponível (sorteado) rola para baixo dos escombros. Fica <b>indisponível</b> até alguém <i>Vasculhar os escombros</i>.</li><li><b>Garbin muda de novo.</b> Garbin se ergue num cotovelo para dar um palpite... e agora é de outra raça (use <i>Garbin Muda de Novo</i>). Quem fizer <i>Ouvir Garbin</i> nesta hora recebe o conselho.</li><li><b>A neve cai em silêncio.</b> Nada atrapalha. A lareira estala, o vinho quente de Garbin perfuma a oficina.</li><li><b>Espírito gatalino.</b> Alguém começa a cantarolar uma canção de Gatal e o clima contagia: <b>+2 em todos os testes desta hora</b>.</li></ol><p>Use as macros <i>Gatal · A Oficina (perigo complexo)</i> para as horas, os contratempos e as ações de apoio, e <i>Gatal · Oficina de Gatal</i> para fabricar, ajudar e entregar.</p>",
-      "actions": "<ul><li><b>Fabricar (CD 25, +2 por objeto além do terceiro).</b> Regras do livro: mínimo 3 objetos à vista; perícia que faça sentido (veja o gabarito). A primeira falha não estraga nada, a segunda estraga um objeto aleatório, falhar por 5 ou mais estraga todos.</li><li><b>Ajudar (CD 10).</b> +1 e mais +1 a cada 10 acima; cada hora extra no mesmo presente dá outro teste de ajuda, inclusive a si mesmo.</li><li><b>Vasculhar os escombros (Percepção ou Investigação CD 15).</b> Tira dos escombros 3 objetos ainda soterrados (+1 a cada 5 acima da CD), que passam a estar à vista para fabricar, e devolve todos os objetos sumidos.</li><li><b>Salvar um objeto estragado (Ofício CD 20).</b> Um objeto estragado (número no campo Objeto) volta a ficar disponível.</li><li><b>Estudar a lista de Garbin (Intuição ou Conhecimento CD 20).</b> O Mestre recebe o gabarito do amigo escolhido (objetos de que ele gosta e de que não gosta) e dá dicas ao jogador. O presente combina (+5 na entrega) se usar 2 ou mais objetos do gabarito. Passar por 5 ou mais: o Mestre também recebe qual deus o amigo lembra, para dar uma pista.</li><li><b>Embrulhar o presente (Ofício ou Atuação CD 15).</b> Presente pronto do amigo escolhido ganha preparo especial (+5 na entrega).</li><li><b>Tapar a janela (Atletismo ou Ofício CD 15).</b> Acaba com a nevasca: ninguém sofre –2 e o contratempo não volta.</li><li><b>Consertar a ferramenta (Ofício CD 15).</b> Tira o –5 da ferramenta quebrada nesta hora.</li><li><b>Ouvir Garbin (Diplomacia CD 15).</b> Garbin aconselha: +2 no próximo teste de fabricar de quem ouviu (vale a qualquer hora).</li></ul>"
+      "goal": "<p>Acumular 6 sucessos em Fabricar: ter os <b>seis presentes prontos</b> antes da meia-noite. O perigo dura 5 rodadas (uma hora cada, das 19h à meia-noite).</p>",
+      "effects": "<p><i>Adaptação nossa: o livro não traz um perigo complexo nesta aventura.</i> Cada rodada é <b>uma hora</b>. Em cada hora, cada personagem faz <b>uma ação</b>. Fabricar ocupa 1 hora, mais 1 por objeto além do terceiro (quem fabrica fica ocupado nas horas seguintes).</p><p><b>Objetos à vista:</b> no começo da noite, só uma parte da oficina está à vista (padrão: 1 objeto do gabarito de cada amigo e mais 6 sorteados). O resto está soterrado e só vira presente depois de <i>Vasculhar os escombros</i>.</p><p>À meia-noite os amigos batem à porta: amigo sem presente pronto fica sem presente. Os presentes prontos vão para a entrega (fabricação + entrega precisam somar 80).</p><p>No início de cada hora, role 1d6 na tabela Contratempos da Oficina.</p><ol><li><b>Nevasca pela janela quebrada.</b> O vento gelado entra pela janela que os gnolls quebraram e apaga a lareira. Cada personagem faz <b>Fortitude CD 15</b>; quem falhar sofre <b>–2 nos testes desta hora</b>. A ação <i>Tapar a janela</i> resolve de vez (o contratempo não volta).</li><li><b>Ferramenta quebrada.</b> A ferramenta que alguém ia usar estava rachada pelos gnolls e se parte. Um personagem aleatório sofre <b>–5 para fabricar nesta hora</b>, a menos que use as próprias ferramentas (o livro permite) ou alguém faça <i>Consertar a ferramenta</i>.</li><li><b>Sumiu no meio da bagunça.</b> Um objeto ainda disponível (sorteado) rola para baixo dos escombros. Fica <b>indisponível</b> até alguém <i>Vasculhar os escombros</i>.</li><li><b>Garbin muda de novo.</b> Garbin se ergue num cotovelo para dar um palpite... e agora é de outra raça (use <i>Garbin Muda de Novo</i>). Quem fizer <i>Ouvir Garbin</i> nesta hora recebe o conselho.</li><li><b>A neve cai em silêncio.</b> Nada atrapalha. A lareira estala, o vinho quente de Garbin perfuma a oficina.</li><li><b>Espírito gatalino.</b> Alguém começa a cantarolar uma canção de Gatal e o clima contagia: <b>+2 em todos os testes desta hora</b>.</li></ol><p>Macros: <i>Gatal · A Oficina (perigo complexo)</i> para as horas, os contratempos e as ações de apoio; <i>Gatal · Oficina de Gatal</i> para fabricar, ajudar e entregar. Com o T20 Hayd GMTools, a ficha já abre no Monitor de perigos.</p>",
+      "actions": "<p><strong>Fabricar (Ofício CD 25)</strong> Regra do livro. A CD sobe +2 por objeto além do terceiro. Mínimo de 3 objetos à vista; perícia que faça sentido com o presente (veja o gabarito; seja generoso). Leva 1 hora, mais 1 por objeto extra. A primeira falha não estraga nada, a segunda estraga um objeto aleatório, falhar por 5 ou mais estraga todos. Cada sucesso é um presente pronto.</p><p><strong>Ajudar (Ofício CD 10)</strong> Regra do livro: +1 e mais +1 a cada 10 acima. Cada hora extra no mesmo presente dá outro teste de ajuda, inclusive a si mesmo.</p><p><strong>Vasculhar os escombros (Percepção ou Investigação CD 15)</strong> Tira dos escombros 3 objetos ainda soterrados (+1 a cada 5 acima da CD), que passam a estar à vista para fabricar, e devolve todos os objetos sumidos.</p><p><strong>Salvar um objeto estragado (Ofício CD 20)</strong> Um objeto estragado (número no campo Objeto) volta a ficar disponível.</p><p><strong>Estudar a lista de Garbin (Intuição ou Conhecimento CD 20)</strong> O Mestre recebe o gabarito do amigo escolhido (objetos de que ele gosta e de que não gosta) e dá dicas ao jogador. O presente combina (+5 na entrega) se usar 2 ou mais objetos do gabarito. Passar por 5 ou mais: o Mestre também recebe qual deus o amigo lembra, para dar uma pista.</p><p><strong>Embrulhar o presente (Ofício ou Atuação CD 15)</strong> Presente pronto do amigo escolhido ganha preparo especial (+5 na entrega).</p><p><strong>Tapar a janela (Atletismo ou Ofício CD 15)</strong> Acaba com a nevasca: ninguém sofre –2 e o contratempo não volta.</p><p><strong>Consertar a ferramenta (Ofício CD 15)</strong> Tira o –5 da ferramenta quebrada nesta hora.</p><p><strong>Ouvir Garbin (Diplomacia CD 15)</strong> Garbin aconselha: +2 no próximo teste de fabricar de quem ouviu (vale a qualquer hora).</p>"
     }
   },
   "_id": "hqqFWFNW2h0LVaXT",

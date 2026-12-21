@@ -21,6 +21,7 @@ Guia da macro `a1-especial-de-gatal.js` (Foundry v14, sistema Tormenta20 do Viza
   - Conta as horas de cada um e recusa quem não tem mais tempo até a meia-noite. Avisa quando dá meia-noite.
   - **Entregar:** soma +5 por objeto extra e as caixas (combina, espírito gatalino, embrulho). Se fabricação + entrega chegar a 80, o presente do amigo vai direto para a ficha de quem entregou. O deus é revelado só para o Mestre, por sussurro.
   - Também sorteia 3 objetos de inspiração, lista o que sobrou, mostra o relógio e zera a noite.
+- **Ficha do perigo:** ator do tipo Perigo complexo do sistema (`hazard`), já no formato do **T20 Hayd GMTools**: ações como `Nome (Perícia CD 20)` e o estado do Monitor de perigos pronto em `flags.t20-hayd-gmtools.perigo` (5 rodadas, meta de 6 sucessos, as 9 ações e o lembrete do contratempo no início da rodada). Com o GMTools ativo (configuração "Perigos complexos: importador e monitor"), é só abrir o Monitor na ficha.
 - **A Oficina (perigo complexo, ND 3):** a fabricação como perigo complexo (adaptação nossa; o livro não traz um).
   - Objetivo: seis presentes prontos até a meia-noite. São 5 rodadas de uma hora; cada personagem faz uma ação por hora.
   - **Começar a hora** rola 1d6 em Contratempos da Oficina: nevasca pela janela (Fortitude CD 15 ou –2 na hora), ferramenta quebrada (–5 para fabricar de um personagem), objeto sumido nos escombros, Garbin muda de novo (e dá conselho), calmaria, espírito gatalino (+2 na hora).
