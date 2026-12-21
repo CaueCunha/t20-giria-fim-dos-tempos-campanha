@@ -346,11 +346,8 @@
 	const OFICIOS = ["Ofício: Artesão", "Ofício: Alfaiate", "Ofício: Alquimista", "Ofício: Armeiro", "Ofício: Cozinheiro", "Ofício: Engenhoqueiro"];
 	const ROTULO = { perc: "Percepção", inve: "Investigação", intu: "Intuição", conh: "Conhecimento", atua: "Atuação", atle: "Atletismo", dipl: "Diplomacia" };
 	const rotulos = (per) => per.flatMap((k) => (k === "ofic" ? OFICIOS : [ROTULO[k] ?? k]));
+	// Fabricar e Ajudar ficam na macro Oficina de Gatal (objetos, CD e entrega), que atualiza o contador do Monitor.
 	const acoesHayd = [
-		{ nome: "Fabricar", pericias: OFICIOS, cd: 25, testeTexto: "Ofício CD 25",
-			texto: "Regra do livro. A CD sobe +2 por objeto além do terceiro. Mínimo de 3 objetos à vista; perícia que faça sentido com o presente (veja o gabarito; seja generoso). Leva 1 hora, mais 1 por objeto extra. A primeira falha não estraga nada, a segunda estraga um objeto aleatório, falhar por 5 ou mais estraga todos. Cada sucesso é um presente pronto." },
-		{ nome: "Ajudar", pericias: OFICIOS, cd: 10, testeTexto: "Ofício CD 10",
-			texto: "Regra do livro: +1 e mais +1 a cada 10 acima. Cada hora extra no mesmo presente dá outro teste de ajuda, inclusive a si mesmo." },
 		...Object.values(ACOES_PERIGO).map(([n, per, cd, t]) => ({ nome: n, pericias: rotulos(per), cd, testeTexto: `${per.map((k) => (k === "ofic" ? "Ofício" : ROTULO[k] ?? k)).join(" ou ")} CD ${cd}`, texto: t }))
 	].map((a) => ({ ...a, semTeste: false, sucessosExigidos: null, aumentoCd: null, contaDobro: false }));
 	const efeitoHayd = "No início de cada hora, role 1d6 na tabela Contratempos da Oficina.";
@@ -373,7 +370,7 @@
 					contadorFalhas: { valor: 0, meta: null },
 					efeitosRodada: [{ momento: "inicio", texto: efeitoHayd, formula: "", tipo: "" }],
 					danos: [],
-					notas: "Sucessos = presentes prontos (meta 6). Ações de apoio não contam como sucesso: tire do contador. Contratempos: tabela Contratempos da Oficina ou macro Gatal · A Oficina (perigo complexo)."
+					notas: "Sucessos = presentes prontos (meta 6): quem marca é a macro Gatal · Oficina de Gatal, a cada presente pronto. Fabricar e ajudar são feitos lá, não aqui. Ações de apoio não contam como sucesso. Depois de um sucesso em Vasculhar, Salvar, Estudar ou Embrulhar, aplique o resultado na Oficina de Gatal. Contratempo: role a tabela Contratempos da Oficina no início de cada rodada."
 				}
 			}
 		},
@@ -387,7 +384,7 @@
 					"À meia-noite os amigos batem à porta: amigo sem presente pronto fica sem presente. Os presentes prontos vão para a entrega (fabricação + entrega precisam somar 80).",
 					efeitoHayd) +
 					`<ol>${CONTRATEMPOS.map(([, n, t]) => `<li><b>${n}.</b> ${t}</li>`).join("")}</ol>` +
-					p("Macros: <i>Gatal · A Oficina (perigo complexo)</i> para as horas, os contratempos e as ações de apoio; <i>Gatal · Oficina de Gatal</i> para fabricar, ajudar e entregar. Com o T20 Hayd GMTools, a ficha já abre no Monitor de perigos."),
+					p("<b>Fabricar (Ofício CD 25, +2 por objeto além do terceiro)</b> e <b>Ajudar (Ofício CD 10)</b>: pela macro <i>Gatal · Oficina de Gatal</i>, que controla os objetos e marca o sucesso no Monitor. As rodadas, os contratempos e as ações de apoio ficam no Monitor de perigos do T20 Hayd GMTools; o resultado de cada apoio é aplicado na Oficina de Gatal."),
 				actions: acoesHayd.map((a) => `<p><strong>${a.nome} (${a.testeTexto})</strong> ${a.texto}</p>`).join("")
 			}
 		}
@@ -519,12 +516,26 @@
 					<option value="fabricar">Fabricar um presente (artesão = 1º token selecionado; os outros ajudam)</option>
 					<option value="entregar">Entregar um presente (quem entrega = 1º token; os outros ajudam)</option>
 					<option value="inspiracao">Inspiração: sortear 3 objetos ainda disponíveis</option>
+					<option value="vista">Começar a noite: deixar só parte dos objetos à vista (o resto soterrado)</option>
+					<option value="vasculhar">Monitor › Vasculhar deu certo: tirar objetos dos escombros</option>
+					<option value="sumido">Contratempo › Sumiu no meio da bagunça: sortear o objeto</option>
+					<option value="salvar">Monitor › Salvar deu certo: devolver o objeto estragado</option>
+					<option value="estudar">Monitor › Estudar a lista deu certo: gabarito do amigo para o Mestre</option>
+					<option value="embrulhar">Monitor › Embrulhar deu certo: preparo especial no presente (+5)</option>
 					<option value="lista">Listar objetos disponíveis (para o Mestre)</option>
 					<option value="relogio">Ver o relógio e o estado dos presentes</option>
 					<option value="zerar">Recomeçar a noite (zerar tudo)</option></select></div>
 				<div class="form-group"><label>Amigo</label><select name="amigo">${opAmigo}</select></div>
 				<div class="form-group"><label>Objetos (números da lista, ex.: 3, 17, 45)</label><input type="text" name="objetos" value=""></div>
 				<div class="form-group"><label>Perícia</label><select name="per">${opPer}</select></div>
+				<div class="form-group"><label>Objeto (número, para salvar)</label><input type="number" name="objeto" min="1" max="100"></div>
+				<div class="form-group"><label>Vasculhar/Estudar: passou da CD por quanto</label><input type="number" name="margem" value="0" min="0"></div>
+				<div class="form-group"><label>Começar a noite: objetos do gabarito à vista, por amigo / outros sorteados</label><input type="number" name="porAmigo" value="1" min="0" max="7"><input type="number" name="soltos" value="6" min="0" max="94"></div>
+				<p style="font-size:0.85em"><b>Fabricar nesta hora</b> (contratempos do Monitor):</p>
+				<div class="form-group"><label>Com frio da nevasca (–2)</label><input type="checkbox" name="frio"></div>
+				<div class="form-group"><label>Ferramenta quebrada (–5)</label><input type="checkbox" name="ferramenta"></div>
+				<div class="form-group"><label>Espírito gatalino (+2)</label><input type="checkbox" name="espiritoHora"></div>
+				<div class="form-group"><label>Conselho de Garbin (+2)</label><input type="checkbox" name="conselho"></div>
 				<div class="form-group"><label>Horas extras de ajuda (por ajudante)</label><input type="number" name="horasAjuda" value="0" min="0"></div>
 				<div class="form-group"><label>Horas extras do artesão (ajuda a si mesmo)</label><input type="number" name="horasSi" value="0" min="0"></div>
 				<div class="form-group"><label>Entrega: o presente combina com o amigo (+5)</label><input type="checkbox" name="combina"></div>
@@ -580,6 +591,61 @@
 			}
 			return ChatMessage.create({ content: html + "</ul>", whisper });
 		}
+		const pg = est.perigo;
+		pg.sumidos ??= [];
+		const nomeObj = (n) => `${n}. ${D.objetos[n - 1]}`;
+		const fora = (n) => est.usados.includes(n) || est.quebrados.includes(n);
+		const sortear = async (lista, qtd) => {
+			const pool = [...lista];
+			const saida = [];
+			while (saida.length < qtd && pool.length) {
+				const q = await new Roll(`1d${pool.length}`).evaluate();
+				saida.push(pool.splice(q.total - 1, 1)[0]);
+			}
+			return saida;
+		};
+		const gravar = async (conteudo, privado = false) => {
+			await game.user.setFlag("world", ESTADO, est);
+			return ChatMessage.create(privado ? { content: conteudo, whisper } : { content: conteudo });
+		};
+		if (res.acao === "vista") {
+			if (Array.isArray(pg.visiveis)) return ui.notifications.warn("Os objetos à vista já foram definidos nesta noite (Recomeçar a noite zera).");
+			const vis = [];
+			for (const am of Object.values(D.amigos)) vis.push(...await sortear((am.gosta ?? []).filter((n) => !fora(n) && !vis.includes(n)), Math.max(0, Number(res.porAmigo) || 0)));
+			vis.push(...await sortear(D.objetos.map((o, i) => i + 1).filter((n) => !fora(n) && !vis.includes(n)), Math.max(0, Number(res.soltos) || 0)));
+			pg.visiveis = vis.sort((x, y) => x - y);
+			return gravar(`<h3>O que está à vista na oficina</h3><p>O resto está soterrado: só sai com <i>Vasculhar os escombros</i>.</p><ul>${pg.visiveis.map((n) => `<li>${nomeObj(n)}</li>`).join("")}</ul>`);
+		}
+		if (res.acao === "vasculhar") {
+			const devolvidos = pg.sumidos.splice(0);
+			const soterrados = Array.isArray(pg.visiveis) ? D.objetos.map((o, i) => i + 1).filter((n) => !fora(n) && !pg.visiveis.includes(n) && !devolvidos.includes(n)) : [];
+			const achados = await sortear(soterrados, 3 + Math.floor((Number(res.margem) || 0) / 5));
+			if (Array.isArray(pg.visiveis)) pg.visiveis = [...new Set([...pg.visiveis, ...achados])].sort((x, y) => x - y);
+			return gravar(`<h3>Vasculhando os escombros</h3>${devolvidos.length ? `<p>De volta: ${devolvidos.map((n) => `<b>${nomeObj(n)}</b>`).join("; ")}.</p>` : ""}${Array.isArray(pg.visiveis) ? `<p>Agora à vista para fabricar:</p><ul>${achados.map((n) => `<li>${nomeObj(n)}</li>`).join("") || "<li>nada: não sobrou nada soterrado.</li>"}</ul>` : "<p>Todos os objetos já estão à vista nesta noite.</p>"}`);
+		}
+		if (res.acao === "sumido") {
+			const livres = (Array.isArray(pg.visiveis) ? pg.visiveis : D.objetos.map((o, i) => i + 1)).filter((n) => !fora(n) && !pg.sumidos.includes(n));
+			if (!livres.length) return ui.notifications.info("Não há objeto livre para sumir.");
+			const [n] = await sortear(livres, 1);
+			pg.sumidos.push(n);
+			return gravar(`<h3>Sumiu no meio da bagunça</h3><p><b>${nomeObj(n)}</b> rolou para baixo dos escombros. Só volta com <i>Vasculhar os escombros</i>.</p>`);
+		}
+		if (res.acao === "salvar") {
+			const num = Number(res.objeto);
+			if (!est.quebrados.includes(num)) return ui.notifications.warn(`Informe o número de um objeto estragado (${est.quebrados.join(", ") || "nenhum ainda"}).`);
+			est.quebrados = est.quebrados.filter((n) => n !== num);
+			return gravar(`<h3>Objeto salvo</h3><p><b>${nomeObj(num)}</b> tem conserto e volta para a pilha.</p>`);
+		}
+		if (res.acao === "estudar") {
+			const lista = (ns) => ns.map(nomeObj).join("; ");
+			return gravar(`<p><b>Para o Mestre · gabarito de ${amigo.nome}</b> (dê dicas, sem entregar a lista):</p><p>Gosta: ${lista(amigo.gosta ?? [])}.</p><p>Não gosta: ${lista(amigo.naoGosta ?? [])}.</p><p>O presente combina (+5) com 2 ou mais objetos de que ele gosta. Use bom senso com ideias criativas.</p>${(Number(res.margem) || 0) >= 5 ? `<p>Passou por 5 ou mais: ${amigo.nome} lembra muito <b>${amigo.deus}</b>. Dê uma pista sem revelar.</p>` : ""}`, true);
+		}
+		if (res.acao === "embrulhar") {
+			const p0 = est.presentes[res.amigo];
+			if (!p0?.valor) return ui.notifications.warn(`Ainda não há presente pronto para ${amigo.nome}.`);
+			p0.embrulho = true;
+			return gravar(`<p>O presente de <b>${amigo.nome}</b> ganha laço de fita, meia ou o que a imaginação mandar: <b>preparo especial</b> (+5 na entrega).</p>`);
+		}
 		const a = tokens[0]?.actor;
 		if (!a) return ui.notifications.warn("Selecione o token de quem faz o teste (e os de quem ajuda).");
 		const ajudantes = tokens.slice(1).map((t) => t.actor);
@@ -606,13 +672,12 @@
 			const notas = [];
 			for (let i = 0; i < horasSi; i++) { const x = await ajuda(a, res.per); somaAjuda += x.b; notas.push(`${a.name} (hora extra) ${x.total} → +${x.b}`); }
 			for (const h of ajudantes) for (let i = 0; i < 1 + horasAjuda; i++) { const x = await ajuda(h, res.per); somaAjuda += x.b; notas.push(`${h.name} ${x.total} → +${x.b}`); }
-			// Perigo complexo: contratempos e conselhos desta hora.
-			const pg = est.perigo;
+			// Contratempos e conselho desta hora (marcados pelo Mestre, vindos do Monitor de perigos).
 			const modPerigo = [];
-			if ((pg.frio ?? []).includes(a.name)) modPerigo.push(["nevasca", -2]);
-			if (pg.ferramenta === a.name) modPerigo.push(["ferramenta quebrada", -5]);
-			if (pg.espirito) modPerigo.push(["espírito gatalino", 2]);
-			if ((pg.conselho ?? []).includes(a.name)) { modPerigo.push(["conselho de Garbin", 2]); pg.conselho = pg.conselho.filter((n) => n !== a.name); }
+			if (res.frio) modPerigo.push(["nevasca", -2]);
+			if (res.ferramenta) modPerigo.push(["ferramenta quebrada", -5]);
+			if (res.espiritoHora) modPerigo.push(["espírito gatalino", 2]);
+			if (res.conselho) modPerigo.push(["conselho de Garbin", 2]);
 			const somaPerigo = modPerigo.reduce((t, [, v]) => t + v, 0);
 			if (modPerigo.length) notas.push(`perigo: ${modPerigo.map(([n, v]) => `${n} ${v > 0 ? "+" : ""}${v}`).join(", ")}`);
 			const r = await teste(a, res.per, { cd, extra: somaAjuda + somaPerigo + (Number(res.mod) || 0), titulo: `Fabricando o presente de ${amigo.nome}` });
@@ -627,6 +692,12 @@
 				pr.objetos = nums;
 				est.usados.push(...nums);
 				html += `<p>✔️ <b>Presente pronto!</b> Anotem o valor: <b>${r.total}</b>. Na entrega, cada objeto além do terceiro vale +5.</p>`;
+				// Monitor de perigos (T20 Hayd GMTools): o contador de sucessos é o número de presentes prontos.
+				const prontos = Object.values(est.presentes).filter((x) => x?.valor).length;
+				const ficha = game.actors.find((x) => x.getFlag("world", "fdtRole") === "perigoOficina");
+				if (ficha?.flags?.["t20-hayd-gmtools"]?.perigo) {
+					try { await ficha.update({ "flags.t20-hayd-gmtools.perigo.contador.valor": prontos }); html += `<p style="font-size:0.85em">Monitor de perigos: ${prontos}/6 sucessos.</p>`; } catch (e) { console.warn("Oficina de Gatal: contador do Monitor não atualizado", e); }
+				}
 			} else {
 				pr.falhas++;
 				const falhaPor = cd - r.total;
@@ -676,186 +747,6 @@
 			if (todos) html += "<p>Os seis amigos se despedem. Quando a porta se fecha, Garbin não está mais ali... Um barulho no telhado! Pela janela, um <b>gato preto</b> voa pelo céu nevado, carregando um saco cor-de-rosa cheio de presentes.</p>";
 		}
 		await game.user.setFlag("world", ESTADO, est);
-		ChatMessage.create({ content: html, rolls });
-	}
-
-	async function macroPerigo(D) {
-		const ESTADO = "fdtGatal";
-		const est = foundry.utils.deepClone(game.user.getFlag("world", ESTADO) ?? {});
-		est.usados ??= [];
-		est.quebrados ??= [];
-		est.presentes ??= {};
-		const pg = (est.perigo ??= {});
-		pg.hora ??= 0;
-		pg.sumidos ??= [];
-		pg.frio ??= [];
-		pg.conselho ??= [];
-		const relogio = (h) => (h >= 5 ? "meia-noite" : `${19 + h}h`);
-		const prontos = Object.keys(D.amigos).filter((k) => est.presentes[k]?.valor).length;
-		const opAmigo = Object.entries(D.amigos).map(([k, a]) => `<option value="${k}">${a.nome}${est.presentes[k]?.valor ? " · pronto" : ""}${est.presentes[k]?.combina ? " · combina" : ""}${est.presentes[k]?.embrulho ? " · embrulhado" : ""}</option>`).join("");
-		const opPer = Object.entries(D.pericias).map(([k, n]) => `<option value="${k}">${n}</option>`).join("");
-		const contra = pg.evento ? D.contratempos.find(([k]) => k === pg.evento)?.[1] : "nenhum";
-		const res = await foundry.applications.api.DialogV2.prompt({
-			window: { title: "A Oficina de Gatal (perigo complexo, ND 3)" },
-			position: { width: 520 },
-			content: `
-				<p>${pg.hora === 0 ? "A noite ainda não começou (19h)." : `Hora <b>${Math.min(pg.hora, 5)} de 5</b> (${relogio(pg.hora - 1)} às ${relogio(pg.hora)}). Contratempo: <b>${contra}</b>.`} Presentes prontos: <b>${prontos}/6</b>.${pg.sumidos.length ? ` Objetos sumidos: ${pg.sumidos.length}.` : ""}${pg.janela ? " Janela tapada." : ""}</p>
-				<div class="form-group"><label>O que fazer</label><select name="acao">
-					<option value="hora">Começar a próxima hora (rola o contratempo)</option>
-					${Object.entries(D.acoes).map(([k, [n, , cd]]) => `<option value="${k}">${n} (CD ${cd})</option>`).join("")}
-					<option value="estado">Ver o estado da noite (para o Mestre)</option>
-					<option value="zerar">Recomeçar o perigo (zera horas e contratempos)</option></select></div>
-				<div class="form-group"><label>Amigo (estudar, embrulhar)</label><select name="amigo">${opAmigo}</select></div>
-				<div class="form-group"><label>Perícia (vazio = a primeira da ação)</label><select name="per"><option value="">a da ação</option>${opPer}</select></div>
-				<div class="form-group"><label>Objeto (número, para salvar)</label><input type="number" name="objeto" min="1" max="100"></div>
-				<div class="form-group"><label>1ª hora: objetos à vista do gabarito, por amigo</label><input type="number" name="porAmigo" value="1" min="0" max="7"></div>
-				<div class="form-group"><label>1ª hora: outros objetos à vista (sorteados)</label><input type="number" name="soltos" value="6" min="0" max="94"></div>
-				<p style="font-size:0.85em">Começar a hora: selecione todos os personagens na oficina. Ações: selecione quem age. Fabricar, ajudar e entregar ficam na macro <i>Gatal · Oficina de Gatal</i>, que já soma os contratempos e os conselhos.</p>`,
-			ok: { label: "OK", callback: (ev, button) => Object.fromEntries(new FormData(button.form)) }
-		});
-		if (!res) return;
-		const whisper = ChatMessage.getWhisperRecipients("GM");
-		const fora = (n) => est.usados.includes(n) || est.quebrados.includes(n);
-		const soterrados = () => D.objetos.map((o, i) => i + 1).filter((n) => !fora(n) && !(pg.visiveis ?? []).includes(n) && !pg.sumidos.includes(n));
-		const sortear = async (lista, qtd) => {
-			const pool = [...lista];
-			const saida = [];
-			while (saida.length < qtd && pool.length) {
-				const q = await new Roll(`1d${pool.length}`).evaluate();
-				saida.push(pool.splice(q.total - 1, 1)[0]);
-			}
-			return saida;
-		};
-		const nomeObj = (n) => `${n}. ${D.objetos[n - 1]}`;
-		const salvar = async () => {
-			await game.user.setFlag("world", ESTADO, est);
-		};
-		if (res.acao === "zerar") {
-			est.perigo = {};
-			await game.user.setFlag("world", ESTADO, est);
-			return ui.notifications.info("Perigo da Oficina recomeçado: 19h, nenhum contratempo. Presentes e objetos ficam como estão (zere a noite inteira na Oficina de Gatal).");
-		}
-		if (res.acao === "estado") {
-			const sum = pg.sumidos.map((n) => `${n}. ${D.objetos[n - 1]}`).join("; ") || "nenhum";
-			const html = `<h3>A Oficina de Gatal · ${pg.hora ? relogio(pg.hora) : "19h"}</h3><ul>
-				<li>Contratempo da hora: ${contra}${pg.ferramenta ? ` (ferramenta de ${pg.ferramenta})` : ""}${pg.frio.length ? ` (com frio: ${pg.frio.join(", ")})` : ""}</li>
-				<li>Conselho de Garbin guardado: ${pg.conselho.join(", ") || "ninguém"}</li>
-				<li>Objetos sumidos: ${sum}</li>
-				<li>À vista para fabricar: ${Array.isArray(pg.visiveis) ? pg.visiveis.filter((n) => !fora(n) && !pg.sumidos.includes(n)).map(nomeObj).join("; ") || "nada" : "todos (o perigo ainda não começou)"}</li>
-				<li>Presentes prontos: ${prontos}/6</li></ul>`;
-			return ChatMessage.create({ content: html, whisper });
-		}
-		const rolls = [];
-		const tokens = canvas.tokens.controlled.filter((t) => t.actor);
-		const melhorOficio = (a) => Object.entries(a.system.pericias ?? {}).filter(([k]) => k.startsWith("ofi")).sort((x, y) => (Number(y[1]?.value) || 0) - (Number(x[1]?.value) || 0))[0]?.[0];
-		const chave = (a, k) => (k === "ofic" ? melhorOficio(a) ?? "ofic" : k);
-		const nomePer = (k) => D.pericias[k] ?? k;
-
-		if (res.acao === "hora") {
-			if (pg.hora >= 5) return ChatMessage.create({ content: "<p><b>Ding, dong... É meia-noite!</b> Os seis amigos batem à porta. O perigo acabou: agora é a entrega (Oficina de Gatal › Entregar).</p>" });
-			pg.hora += 1;
-			Object.assign(pg, { evento: "", ferramenta: "", frio: [], espirito: false });
-			let pilha = "";
-			if (!Array.isArray(pg.visiveis)) {
-				// Início da noite: só uma parte da oficina está à vista; o resto está soterrado.
-				const porAmigo = Math.max(0, Number(res.porAmigo) || 0);
-				const vis = [];
-				for (const a of Object.values(D.amigos)) vis.push(...await sortear((a.gosta ?? []).filter((n) => !fora(n) && !vis.includes(n)), porAmigo));
-				const resto = D.objetos.map((o, i) => i + 1).filter((n) => !fora(n) && !vis.includes(n));
-				vis.push(...await sortear(resto, Math.max(0, Number(res.soltos) || 0)));
-				pg.visiveis = vis.sort((x, y) => x - y);
-				pilha = `<p><b>O que está à vista na oficina</b> (o resto está soterrado: use <i>Vasculhar os escombros</i>):</p><ul>${pg.visiveis.map((n) => `<li>${nomeObj(n)}</li>`).join("")}</ul>`;
-			}
-			const r = await new Roll("1d6").evaluate();
-			rolls.push(r);
-			let [k, nome, txt] = D.contratempos[r.total - 1];
-			if (k === "nevasca" && pg.janela) [k, nome, txt] = D.contratempos.find(([c]) => c === "calmaria");
-			pg.evento = k;
-			let html = `<h3>A Oficina de Gatal · ${relogio(pg.hora - 1)} às ${relogio(pg.hora)}</h3><p>Hora <b>${pg.hora} de 5</b>. Presentes prontos: ${prontos}/6.</p>${pilha}<p><b>${r.total}. ${nome}.</b> ${txt}</p>`;
-			if (k === "nevasca" && tokens.length) {
-				const testes = await fdtTestes(tokens.map((t) => ({ ator: t.actor, pericia: "fort", cd: 15, titulo: "Nevasca pela janela quebrada", falha: "–2 nos testes desta hora." })));
-				rolls.push(...testes);
-				tokens.forEach((t, i) => { if (testes[i].total < 15) pg.frio.push(t.actor.name); });
-				html += `<p>${pg.frio.length ? `Com frio (–2 nesta hora): <b>${pg.frio.join(", ")}</b>.` : "Ninguém se abala com o frio."}</p>`;
-			}
-			if (k === "ferramenta" && tokens.length) {
-				const q = await new Roll(`1d${tokens.length}`).evaluate();
-				pg.ferramenta = tokens[q.total - 1].actor.name;
-				html += `<p>A ferramenta que se parte é a de <b>${pg.ferramenta}</b> (–5 para fabricar nesta hora).</p>`;
-			}
-			if (k === "sumido") {
-				const livres = (pg.visiveis ?? []).filter((n) => !fora(n) && !pg.sumidos.includes(n));
-				if (livres.length) {
-					const q = await new Roll(`1d${livres.length}`).evaluate();
-					const n = livres[q.total - 1];
-					pg.sumidos.push(n);
-					html += `<p>Sumiu: <b>${n}. ${D.objetos[n - 1]}</b>.</p>`;
-				}
-			}
-			if (k === "espirito") pg.espirito = true;
-			if (pg.hora === 5) html += "<p><b>Última hora!</b> Quando ela acabar, é meia-noite e os amigos chegam.</p>";
-			await salvar();
-			return ChatMessage.create({ content: html, rolls });
-		}
-
-		const [nome, pericias, cd, efeito] = D.acoes[res.acao];
-		const t = tokens[0];
-		if (!t) return ui.notifications.warn("Selecione o token de quem age.");
-		const a = t.actor;
-		const amigo = D.amigos[res.amigo];
-		const pr = (est.presentes[res.amigo] ??= { objetos: [], falhas: 0, valor: null, entregue: false, agradou: null });
-		if (res.acao === "embrulhar" && !pr.valor) return ui.notifications.warn(`Ainda não há presente pronto para ${amigo.nome}.`);
-		if (res.acao === "consertar" && !pg.ferramenta) return ui.notifications.warn("Nenhuma ferramenta quebrada nesta hora.");
-		if (res.acao === "ouvir" && pg.evento !== "garbin") return ui.notifications.warn("Garbin só dá palpite quando o contratempo da hora é \"Garbin muda de novo\".");
-		const num = Number(res.objeto);
-		if (res.acao === "salvar" && !est.quebrados.includes(num)) return ui.notifications.warn(`Informe o número de um objeto estragado (${est.quebrados.join(", ") || "nenhum ainda"}).`);
-		const per = res.per || pericias[0];
-		const k = chave(a, per);
-		const extra = (pg.frio.includes(a.name) ? -2 : 0) + (pg.espirito ? 2 : 0);
-		// Sem a perícia (ex.: nenhum Ofício na ficha): teste sem treino pelo atributo, rolado aqui.
-		const r = a.system.pericias?.[k]
-			? await fdtTeste(a, k, { cd, extra, titulo: `Oficina de Gatal · ${nome}`, motivo: efeito })
-			: await new Roll(`1d20 + ${Number(a.system.atributos?.int?.value) || 0} + ${extra}`).evaluate();
-		rolls.push(r);
-		const ok = r.total >= cd;
-		let html = `<h3>Oficina de Gatal · ${nome}</h3><p>${a.name}: ${nomePer(per)} <b>${r.total}</b> contra CD ${cd}${extra ? ` (${extra > 0 ? "+" : ""}${extra} da hora)` : ""}. ${ok ? "✔️ Sucesso." : "❌ Falha."}</p>`;
-		if (ok) {
-			if (res.acao === "vasculhar") {
-				const devolvidos = pg.sumidos.splice(0);
-				const achados = await sortear(soterrados(), 3 + Math.floor((r.total - cd) / 5));
-				pg.visiveis = [...new Set([...(pg.visiveis ?? []), ...achados])].sort((x, y) => x - y);
-				html += `${devolvidos.length ? `<p>De volta: ${devolvidos.map((n) => `<b>${nomeObj(n)}</b>`).join("; ")}.</p>` : ""}<p>Dos escombros, ${a.name} tira (agora à vista para fabricar):</p><ul>${achados.map((n) => `<li>${nomeObj(n)}</li>`).join("") || "<li>nada: não sobrou nada soterrado.</li>"}</ul>`;
-			}
-			if (res.acao === "salvar") {
-				est.quebrados = est.quebrados.filter((n) => n !== num);
-				html += `<p><b>${num}. ${D.objetos[num - 1]}</b> tem conserto e volta para a pilha.</p>`;
-			}
-			if (res.acao === "estudar") {
-				pr.estudado = true;
-				const lista = (ns) => ns.map((n) => `${n}. ${D.objetos[n - 1]}`).join("; ");
-				html += `<p>${a.name} lê e relê a lista de Garbin e começa a entender o que agradaria <b>${amigo.nome}</b>. O Mestre dá as dicas.</p>`;
-				await ChatMessage.create({ content: `<p><b>Para o Mestre · gabarito de ${amigo.nome}</b> (dê dicas a ${a.name}, sem entregar a lista):</p><p>Gosta: ${lista(amigo.gosta ?? [])}.</p><p>Não gosta: ${lista(amigo.naoGosta ?? [])}.</p><p>O presente combina (+5) com 2 ou mais objetos de que ele gosta. Use bom senso com ideias criativas.</p>${r.total >= cd + 5 ? `<p>${a.name} passou por 5 ou mais: ${amigo.nome} lembra muito <b>${amigo.deus}</b>. Dê uma pista sem revelar.</p>` : ""}`, whisper });
-			}
-			if (res.acao === "embrulhar") {
-				pr.embrulho = true;
-				html += `<p>O presente de <b>${amigo.nome}</b> ganha laço de fita, meia ou o que a imaginação mandar: <b>preparo especial</b> (+5 na entrega).</p>`;
-			}
-			if (res.acao === "janela") {
-				pg.janela = true;
-				pg.frio = [];
-				html += "<p>A janela está tapada: o frio desta hora acabou e a nevasca não volta a atrapalhar.</p>";
-			}
-			if (res.acao === "consertar") {
-				html += `<p>A ferramenta de ${pg.ferramenta} está remendada: sem o –5 nesta hora.</p>`;
-				pg.ferramenta = "";
-			}
-			if (res.acao === "ouvir") {
-				if (!pg.conselho.includes(a.name)) pg.conselho.push(a.name);
-				html += `<p>Garbin dá o conselho de quem já fez mil presentes: <b>+2 no próximo teste de fabricar</b> de ${a.name}.</p>`;
-			}
-		} else if (res.acao === "salvar" && r.total < cd - 5) html += "<p>Não tem jeito: esse objeto se foi de vez.</p>";
-		html += `<p style="font-size:0.85em">${a.name} gastou esta hora (${relogio(Math.max(0, pg.hora - 1))}).</p>`;
-		await salvar();
 		ChatMessage.create({ content: html, rolls });
 	}
 
@@ -960,7 +851,7 @@
 					[570, 360, "Engrenagens e caixotes: matéria-prima"],
 					[660, 900, "Prateleira de enfeites: ovos pintados, papéis e bugigangas"],
 					[420, 1005, "Bancada das engrenagens"],
-					[300, 440, "Perigo complexo A Oficina de Gatal (ND 3): macro Gatal · A Oficina (perigo complexo). Objetos para fabricar: Gatal · Oficina de Gatal"]
+					[300, 440, "Perigo complexo A Oficina de Gatal (ND 3): Monitor de perigos na ficha do perigo. Fabricar, entregar e os resultados das ações: macro Gatal · Oficina de Gatal"]
 				]
 			}
 		];
@@ -1057,7 +948,6 @@
 	});
 	const macros = await Macro.createDocuments([
 		macro("Gatal · Oficina de Gatal", "icons/svg/item-bag.svg", macroOficina, { amigos: AMIGOS, objetos: OBJETOS, pericias: PERICIAS, nomesPresentes: NOMES_PRESENTES }),
-		macro("Gatal · A Oficina (perigo complexo)", `${ARTE}/oficina-contratempos.webp`, macroPerigo, { amigos: AMIGOS, objetos: OBJETOS, pericias: PERICIAS, contratempos: CONTRATEMPOS, acoes: ACOES_PERIGO }),
 		macro("Gatal · Garbin Muda de Novo", `${T20I}/racas/hynne.webp`, macroGarbin, { garbin: GARBIN }),
 		macro("Gatal · Perseguição aos Gnolls", `${T20I}/ameacas/gnoll.png`, macroPerseguicao, { amigos: AMIGOS, objetos: OBJETOS }),
 		macro("Gatal · Usar Presente de Gatal", `${T20I}/itens/gerais/flauta-mistica.webp`, macroUsar),
@@ -1096,7 +986,7 @@
 				<h2>Macros</h2>
 				<ul>
 					<li>${linkMacro("Oficina")}: o relógio de cada personagem, a fabricação (CD, ajudas, objetos estragados), a entrega com os bônus e os presentes de volta direto na ficha.</li>
-					<li>${linkMacro("perigo complexo")}: a fabricação como perigo complexo (ND 3): as cinco horas, os contratempos e as ações de apoio. Ficha: ${L(atores.perigo)}.</li>
+					<li>Perigo complexo (ND 3): abra o <b>Monitor de perigos</b> (T20 Hayd GMTools) na ficha ${L(atores.perigo)} para as cinco horas e as ações de apoio. A Oficina de Gatal aplica os resultados e marca os presentes prontos no Monitor.</li>
 					<li>${linkMacro("Garbin")}: a cada uso, Garbin é de outra raça (e o token muda).</li>
 					<li>${linkMacro("Perseguição")}: a contingência Sem Espírito Gatalino.</li>
 					<li>${linkMacro("Usar")}: gasta os usos dos presentes (e a alabarda que se desfaz).</li>
@@ -1155,7 +1045,7 @@
 				</ul>
 				<p>Como sempre, os jogadores podem propor outras ações; julgue usando o objetivo e as ações acima como base. Seja generoso: o clima é de especial de fim de ano.</p>
 				<h3>Na mesa</h3>
-				<p>${linkMacro("perigo complexo")} começa cada hora (rola o contratempo e o Fortitude da nevasca para os selecionados) e resolve as ações novas. ${linkMacro("Oficina de Gatal")} continua fabricando, ajudando e entregando, e já aplica o frio, a ferramenta quebrada, o espírito gatalino e o conselho de Garbin no teste de fabricar. Estudar a lista e Embrulhar marcam o presente, e a entrega soma os +5 sozinha.</p>`, 550),
+				<p><b>Na mesa:</b> o <b>Monitor de perigos</b> (T20 Hayd GMTools), aberto na ficha ${L(atores.perigo)}, conduz as rodadas e as ações de apoio. No início de cada rodada, role ${L(tabelaContratempos)}. ${linkMacro("Oficina de Gatal")} faz o resto:</p><ul><li>no começo da noite, <i>Começar a noite</i> deixa só parte dos objetos à vista;</li><li>fabricar e ajudar, com caixas para o frio, a ferramenta quebrada, o espírito gatalino e o conselho de Garbin; cada presente pronto vira um sucesso no Monitor;</li><li>depois de um sucesso no Monitor em Vasculhar, Salvar, Estudar ou Embrulhar, a ação de mesmo nome aplica o resultado (Vasculhar pede por quanto passou da CD);</li><li>o contratempo 3 tem a ação <i>Sumiu no meio da bagunça</i>;</li><li>a entrega soma sozinha o +5 do Embrulhar e o de "combina".</li></ul>`, 550),
 			pagina("Então É Gatal", `
 				<p>Os seis amigos chegam ao mesmo tempo, à meia-noite. São deuses do Panteão; interprete como mortais extremamente excêntricos, sem raça definida, com roupas, maneirismos e postura muito parecidos com a representação normal do deus, mas não idênticos.</p>
 				<table><tr><th>Amigo</th><th>Na verdade</th><th>Retribui com</th></tr>
