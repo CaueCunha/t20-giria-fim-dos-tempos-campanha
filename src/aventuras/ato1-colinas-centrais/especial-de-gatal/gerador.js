@@ -258,12 +258,12 @@
 	/* 2. Dados da aventura (fonte única para atores, macros e diário)      */
 	/* ------------------------------------------------------------------ */
 	const AMIGOS = {
-		halinn: { nome: "Halinn, o Silvestre", deus: "Allihanna", perfil: "Um homem que gosta de viver na floresta, entre os animais. Odeia caçar, mas entende os ciclos da vida natural.", presente: "flauta" },
-		yrma: { nome: "Yrma, a Reguladora", deus: "Khalmyr", perfil: "Uma mulher que aprecia ordem e justiça. Quer o bem de todos, mas não a custo das leis.", presente: "balanca" },
-		berent: { nome: "Berent, o Umbroso", deus: "Tenebra", perfil: "Um homem esperto que ama a noite, a sedução e os truques. Tem seu lado perigoso, mas é divertido.", presente: "alev" },
-		larsen: { nome: "Larsen Pugnaz", deus: "Arsenal", perfil: "Uma pessoa determinada a vencer a todo custo, que aprecia a luta e despreza o derrotismo. Gosta de colecionar objetos.", presente: "criadora" },
-		enoa: { nome: "Enoa, a Pelágica", deus: "Oceano", perfil: "Uma mulher fascinada pelos mistérios e seres marinhos. Mantém-se longe de tudo e todos, parecendo sempre em calmaria profunda.", presente: "copo" },
-		nan: { nome: "Nan Hierofante", deus: "Wynna", perfil: "Uma pessoa que ama as artes arcanas acima de tudo, muito generosa e exuberante. Imprevisível, em geral é o centro das atenções.", presente: "truque" }
+		halinn: { nome: "Halinn, o Silvestre", deus: "Allihanna", perfil: "Um homem que gosta de viver na floresta, entre os animais. Odeia caçar, mas entende os ciclos da vida natural.", presente: "flauta", pericias: "Ofício (artesão ou marceneiro), Sobrevivência, Adestramento", gosta: [3, 28, 34, 63, 30, 50], naoGosta: [35, 94, 16, 72] },
+		yrma: { nome: "Yrma, a Reguladora", deus: "Khalmyr", perfil: "Uma mulher que aprecia ordem e justiça. Quer o bem de todos, mas não a custo das leis.", presente: "balanca", pericias: "Ofício (artesão, ferreiro ou joalheiro), Conhecimento, Nobreza", gosta: [7, 95, 79, 75, 41, 87, 40], naoGosta: [88, 89, 92] },
+		berent: { nome: "Berent, o Umbroso", deus: "Tenebra", perfil: "Um homem esperto que ama a noite, a sedução e os truques. Tem seu lado perigoso, mas é divertido.", presente: "alev", pericias: "Ofício (alfaiate ou artesão), Enganação, Ladinagem", gosta: [88, 80, 92, 89, 68, 45, 46], naoGosta: [47, 93] },
+		larsen: { nome: "Larsen Pugnaz", deus: "Arsenal", perfil: "Uma pessoa determinada a vencer a todo custo, que aprecia a luta e despreza o derrotismo. Gosta de colecionar objetos.", presente: "criadora", pericias: "Ofício (armeiro ou ferreiro), Luta, Guerra", gosta: [1, 13, 77, 18, 27, 39, 82], naoGosta: [100, 31, 90] },
+		enoa: { nome: "Enoa, a Pelágica", deus: "Oceano", perfil: "Uma mulher fascinada pelos mistérios e seres marinhos. Mantém-se longe de tudo e todos, parecendo sempre em calmaria profunda.", presente: "copo", pericias: "Ofício (artesão ou joalheiro), Conhecimento, Sobrevivência", gosta: [69, 24, 55, 81, 78, 49, 59], naoGosta: [43, 44, 27] },
+		nan: { nome: "Nan Hierofante", deus: "Wynna", perfil: "Uma pessoa que ama as artes arcanas acima de tudo, muito generosa e exuberante. Imprevisível, em geral é o centro das atenções.", presente: "truque", pericias: "Misticismo, Atuação, Ofício (artesão ou alquimista)", gosta: [59, 96, 53, 14, 23, 62, 45], naoGosta: [87, 56, 99] }
 	};
 	const OBJETOS = ["Manopla com sete dedos", "Sandália para um gigante", "Flores secas aromáticas", "Jarro cheio de dentes de todas as raças", "Manivela metálica", "Cabeça de boneca", "Balança mal ajustada", "Balde de ouro", "Engrenagens de bronze", "Dois tijolos",
 		"Três peças de um quebra-cabeças de madeira", "Alfinete de segurança", "Lâmina de faca", "Papéis coloridos", "Pintura de um goblin", "Conjunto de costelas", "Cordas de alaúde", "Martelo pequeno", "Pavio muito longo", "Frasco de óleo alquímico (base para qualquer produto)",
@@ -303,7 +303,7 @@
 	const ACOES_PERIGO = {
 		vasculhar: ["Vasculhar os escombros", ["perc", "inve"], 15, "Acha 3 objetos de inspiração e devolve todos os objetos sumidos."],
 		salvar: ["Salvar um objeto estragado", ["ofic"], 20, "Um objeto estragado (número no campo Objeto) volta a ficar disponível."],
-		estudar: ["Estudar a lista de Garbin", ["intu", "conh"], 20, "O presente do amigo escolhido conta como combinando com ele (+5 na entrega). Passar por 5 ou mais: o Mestre recebe a dica de qual deus o amigo lembra, para dar uma pista."],
+		estudar: ["Estudar a lista de Garbin", ["intu", "conh"], 20, "O Mestre recebe o gabarito do amigo escolhido (objetos de que ele gosta e de que não gosta) e dá dicas ao jogador. O presente combina (+5 na entrega) se usar 2 ou mais objetos do gabarito. Passar por 5 ou mais: o Mestre também recebe qual deus o amigo lembra, para dar uma pista."],
 		embrulhar: ["Embrulhar o presente", ["ofic", "atua"], 15, "Presente pronto do amigo escolhido ganha preparo especial (+5 na entrega)."],
 		janela: ["Tapar a janela", ["atle", "ofic"], 15, "Acaba com a nevasca: ninguém sofre –2 e o contratempo não volta."],
 		consertar: ["Consertar a ferramenta", ["ofic"], 15, "Tira o –5 da ferramenta quebrada nesta hora."],
@@ -618,7 +618,9 @@
 			for (const h of ajudantes) { const x = await ajuda(h, res.per); somaAjuda += x.b; notas.push(`${h.name} ${x.total} → +${x.b}`); }
 			const extras = Math.max(0, pr.objetos.length - 3);
 			// Estudar a lista e Embrulhar (perigo complexo) já marcam os bônus no presente.
-			const combina = res.combina || pr.combina;
+			// Gabarito: 2 ou mais objetos de que o amigo gosta (ou a caixa marcada pelo Mestre).
+			const doGabarito = pr.objetos.filter((n) => (amigo.gosta ?? []).includes(n)).length;
+			const combina = res.combina || pr.combina || doGabarito >= 2;
 			const embrulho = res.embrulho || pr.embrulho;
 			const fixos = 5 * extras + (combina ? 5 : 0) + (res.espirito ? 5 : 0) + (embrulho ? 5 : 0);
 			const r = await teste(a, res.per, { extra: fixos + somaAjuda + (Number(res.mod) || 0), titulo: `Entregando o presente de ${amigo.nome.split(",")[0]}`, motivo: `Fabricação ${pr.valor} + entrega precisa somar 80.` });
@@ -779,9 +781,10 @@
 				html += `<p><b>${num}. ${D.objetos[num - 1]}</b> tem conserto e volta para a pilha.</p>`;
 			}
 			if (res.acao === "estudar") {
-				pr.combina = true;
-				html += `<p>${a.name} entende o que agradaria <b>${amigo.nome}</b>: o presente dele conta como <b>combinando</b> (+5 na entrega).</p>`;
-				if (r.total >= cd + 5) await ChatMessage.create({ content: `<p><b>Para o Mestre:</b> ${a.name} passou por 5 ou mais. ${amigo.nome} lembra muito <b>${amigo.deus}</b>: dê uma pista sem revelar.</p>`, whisper });
+				pr.estudado = true;
+				const lista = (ns) => ns.map((n) => `${n}. ${D.objetos[n - 1]}`).join("; ");
+				html += `<p>${a.name} lê e relê a lista de Garbin e começa a entender o que agradaria <b>${amigo.nome}</b>. O Mestre dá as dicas.</p>`;
+				await ChatMessage.create({ content: `<p><b>Para o Mestre · gabarito de ${amigo.nome}</b> (dê dicas a ${a.name}, sem entregar a lista):</p><p>Gosta: ${lista(amigo.gosta ?? [])}.</p><p>Não gosta: ${lista(amigo.naoGosta ?? [])}.</p><p>O presente combina (+5) com 2 ou mais objetos de que ele gosta. Use bom senso com ideias criativas.</p>${r.total >= cd + 5 ? `<p>${a.name} passou por 5 ou mais: ${amigo.nome} lembra muito <b>${amigo.deus}</b>. Dê uma pista sem revelar.</p>` : ""}`, whisper });
 			}
 			if (res.acao === "embrulhar") {
 				pr.embrulho = true;
@@ -995,6 +998,11 @@
 					<li>+5 se prepararam os presentes de um jeito especial (meias, laços de fita, uma cerimônia ou festinha).</li>
 				</ul>
 				<p><b>Fabricação + entrega precisam somar 80.</b> Parece alto, mas o grupo quase certamente consegue se entrar no espírito: um teste com +30 não é incomum. Cada amigo agradado dá seu presente.</p>`, 600),
+			pagina("Gabarito dos Amigos (só o Mestre)", `
+				<p class="secret"><b>Adaptação nossa:</b> o livro deixa "combina com o amigo" a critério do Mestre. Este gabarito é uma sugestão a partir da lista dos 100 objetos. Quem passar em <i>Estudar a lista de Garbin</i> recebe dicas tiradas daqui. Um presente com <b>2 ou mais</b> objetos de que o amigo gosta combina (+5 na entrega, a macro soma sozinha). Ideias criativas fora da lista também podem combinar: marque a caixa na entrega.</p>
+				<p class="secret"><b>Perícia do teste de fabricar:</b> o livro deixa a escolha com os jogadores, desde que faça sentido com o presente (Ofício [culinária] para cozinhar um prato). A coluna Perícias traz sugestões; seja generoso. Ofício é o caminho natural (a macro usa o melhor Ofício do personagem), e quem não tem Ofício pode usar outra perícia que justifique.</p>
+				<table><tr><th>Amigo</th><th>Perícias que fazem sentido</th><th>Gosta</th><th>Não gosta</th></tr>
+				${Object.values(AMIGOS).map((a) => `<tr><td><b>${a.nome}</b></td><td>${a.pericias}</td><td>${a.gosta.map((n) => `${n}. ${OBJETOS[n - 1]}`).join("; ")}</td><td>${a.naoGosta.map((n) => `${n}. ${OBJETOS[n - 1]}`).join("; ")}</td></tr>`).join("")}</table>`, 650),
 			pagina("Os Presentes dos Amigos", Object.values(PRESENTES).map((d) => `<h3>${d.name}</h3>${d.system.description.value}`).join(""), 700),
 			pagina("Contingência e Epílogo", `
 				<h3>Contingência: Sem Espírito Gatalino</h3>
