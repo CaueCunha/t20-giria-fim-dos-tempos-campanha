@@ -1106,14 +1106,14 @@
 				<p>${L(tabelaObjetos)} (a lista dos 100 objetos) e ${L(tabelaGarbin)}.</p>`, 100),
 			pagina("Handout · Ajudantes de Fada Madrinha", `
 				<blockquote>
-				<p><i>Era véspera de Gatal<br>E pelo meio da estrada<br>Vinham cinco aventureiros<br>Entre eles, uma fada</i></p>
+				<p><i>Era véspera de Gatal<br>E pelo meio da estrada<br>Vinham cinco aventureiros<br>Um trog de cara amarrada</i></p>
 				<p><i>O vento soprava forte<br>A neve caía amiúde<br>Se não achassem abrigo,<br>Fariam teste de Fortitude</i></p>
 				<p><i>Precisavam de oito horas<br>De descanso sem combate<br>Notaram uma cabana<br>A oficina de um mascate</i></p>
 				<p><i>Bateram na porta humilde<br>Porque era melhor que morrer<br>De dentro surgiu uma voz<br>Eis um novo NPC!</i></p>
 				<p><i>Não encontro aleatório<br>Isto é um beco sem saída<br>Vocês veem um velhinho<br>Com zero pontos de vida</i></p>
 				<p><i>Em volta, tudo quebrado<br>No chão seus produtos jazem<br>E agora eu pergunto:<br>"Então? O que vocês fazem?"</i></p>
 				</blockquote>
-				<p class="secret">"Cinco aventureiros, entre eles uma fada" é o grupo original (Ayla é sílfide). Troque pelo seu grupo, se quiser.</p>`, 200),
+				<p class="secret">Adaptado para o grupo da mesa: Tariq, Rak, Felix, Balthazar e Elyas (o trog é o Rak). O original dizia "entre eles, uma fada" (Ayla, sílfide). Se o personagem novo do Arthur entrar nesta sessão, leia "seis aventureiros".</p>`, 200),
 			pagina("Garbin e a Oficina", `
 				<p>Prateleiras quebradas, objetos jogados no chão, marcas de machado nas paredes, vidro quebrado, mesa estilhaçada, ferramentas destruídas. E, no centro, ${L(atores.garbin)}.</p>
 				<p>Ele fabrica presentes de Gatal por encomenda. Os presentes são para os amigos dos clientes, como manda a tradição; os clientes moram longe, então os amigos passam na oficina para buscar. <i>Parece complicado demais? Não pense nisso, não podemos perder tempo, é quase dia de Gatal!</i></p>
@@ -1184,10 +1184,10 @@
 				</ol>
 				<h3>Epílogo</h3>
 				<p>Os amigos vão embora; Garbin também não está mais ali. Um barulho lá em cima: pela janela, um <b>gato preto</b> voa pelo céu, carregando um saco cor-de-rosa cheio de presentes.</p>
-				<blockquote><p><i>Vá, Ignis! Vá, Arius!<br>Vocês sabem: "é horrível!"<br>Vá Ayla, Rexthor, Kiki!<br>Um dia subirão de nível!</i></p>
+				<blockquote><p><i>Vá, Tariq! Vá, Balthazar!<br>Vocês sabem: "é horrível!"<br>Vá, Rak! Vá, Felix, Elyas!<br>Um dia subirão de nível!</i></p>
 				<p><i>A campanha continua<br>Só depois do nascimento<br>Mas antes do nível 20<br>Não acaba Fim dos Tempos</i></p>
 				<p><i>Talvez haja um TPK<br>Ou um jogo presencial<br>Por enquanto, boa noite<br>E a todos feliz Gatal!</i></p></blockquote>
-				<p class="secret">Os nomes da primeira estrofe são o grupo original. Troque por Balthazar, Felix, Hanna, Rak e Tariq, se quiser.</p>`, 800),
+				<p class="secret">A primeira estrofe já usa o grupo da mesa (o original chamava Ignis, Arius, Ayla, Rexthor e Kiki). Se o personagem novo do Arthur estiver junto, diga o nome dele antes de "Vocês sabem".</p>`, 800),
 			pagina("Handout · O Que Sobrou na Oficina", `<p>Só estes objetos podem virar presentes:</p><ol>${OBJETOS.map((o) => `<li>${o}</li>`).join("")}</ol>`, 900)
 		]
 	});
